@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jiyuu · Ropa de calle · Villa Adelina</title>
-<meta name="description" content="Jiyuu: ropa urbana de marca para hombre en Villa Adelina, zona norte. Elegí el talle y pedilo por WhatsApp.">
-<meta name="theme-color" content="#f2f1ee">
+<title>Jiyuu · Ropa urbana de marca · Villa Adelina</title>
+<meta name="description" content="Jiyuu: Corteiz, Hellstar, Emotions Never Die, Sp5der, Essentials, Jordan y Calvin Klein en Villa Adelina, zona norte. Elegí el talle y pedilo por WhatsApp.">
+<meta name="theme-color" content="#111111">
 <link rel="preload" href="fuentes/GrenzeGotisch-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -22,42 +22,63 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:var(--papel);color:var(--tinta);font:400 15px/1.5 var(--texto);-webkit-text-size-adjust:100%}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+button{font:inherit;color:inherit}
+.wrap{max-width:1480px;margin:0 auto;padding:0 14px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Títulos en gótica: sólo 2 a 4 palabras. Precios, talles y texto, siempre en Archivo. */
-.gotica,h1,h2,h3{font-family:var(--gotica);font-weight:700;line-height:.95;letter-spacing:0}
+h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-spacing:0}
 
-/* Cabecera */
+/* Franja y cabecera */
+.aviso{background:var(--tinta);color:var(--papel);text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .barra{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--tinta)}
 .barra .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.barra .logo img{height:38px;width:auto}
-.barra nav{display:flex;gap:16px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.barra .logo img{height:36px;width:auto}
+.barra nav{display:flex;gap:18px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
 .barra nav a{text-decoration:none}
 .barra nav .solo-ancho{display:none}
 
-/* Portada */
-.portada{border-bottom:1px solid var(--tinta)}
-.portada-foto{aspect-ratio:928/1152;overflow:hidden;background:var(--gris)}
-.portada-foto img{width:100%;height:100%;object-fit:cover}
-.portada-texto{padding:26px 14px 30px}
-.portada h1{font-size:clamp(64px,19vw,150px)}
-.portada .bajada{margin-top:14px;font-size:16px;max-width:34ch}
-.datos{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tinta)}
-.datos div{padding:12px 0;border-bottom:1px solid var(--linea)}
-.datos div:nth-child(odd){padding-right:10px;border-right:1px solid var(--linea)}
-.datos div:nth-child(even){padding-left:12px}
-.datos b{display:block;font-weight:800;font-size:15px}
-.datos span{font-size:13px;color:var(--tenue)}
-.atajos{display:flex;overflow-x:auto;gap:0;border-bottom:1px solid var(--tinta);scrollbar-width:none}
-.atajos a{flex:1 0 auto;text-align:center;padding:14px 16px;text-decoration:none;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;border-right:1px solid var(--linea)}
-.atajos a:last-child{border-right:0}
+/* Destacado: una prenda con foto puesta, chico, y directo al catálogo */
+.entrada .wrap{padding:0}
+.destacado{display:grid;grid-template-columns:44% 56%;background:var(--tinta);color:var(--papel);text-decoration:none}
+.destacado-foto{aspect-ratio:4/5;overflow:hidden;background:#222}
+.destacado-foto img{width:100%;height:100%;object-fit:cover;object-position:88% 30%}
+.destacado-texto{padding:16px 16px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.eti{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#b4b3ae}
+.destacado .gotica{font-size:clamp(34px,11vw,52px)}
+.destacado .dato{font-size:14px}
+.destacado .dato b{font-weight:800}
+.ver{margin-top:8px;align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* Marcas */
+.marcas{padding:18px 0 0}
+.marcas-cab{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.marcas-cab h2{font-size:34px}
+.marcas-cab span{font-size:12px;color:var(--tenue)}
+.fila{display:flex;gap:8px;overflow-x:auto;scroll-padding-inline:14px;scrollbar-width:none;margin:0 -14px;padding:0 14px 4px;scroll-snap-type:x proximity}
+.fila::-webkit-scrollbar{display:none}
+.marca{flex:0 0 88px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;gap:5px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.marca-img{aspect-ratio:1;background:var(--gris);overflow:hidden;display:flex;align-items:center;justify-content:center;outline:2px solid transparent;outline-offset:-2px}
+.marca-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.15)}
+.marca-txt span,.marca-todo span{font-family:var(--gotica);font-weight:700;font-size:17px;line-height:.95;text-align:center;padding:6px}
+.marca-todo{background:var(--tinta);color:var(--papel)}
+.marca-todo span{font-size:24px}
+.marca-nom{font-size:12px;font-weight:700;line-height:1.2}
+.marca-n{font-size:11px;color:var(--tenue);margin-top:-4px}
+.marca[aria-pressed=true] .marca-img{outline-color:var(--tinta);outline-width:3px}
+.marca[aria-pressed=true] .marca-nom{text-decoration:underline;text-underline-offset:3px}
+.marca:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.cambio{margin-top:14px;font-size:12px;color:var(--tenue);line-height:1.4}
+.combos .cambio{color:#a3a29d}
 
 /* Catálogo */
-.seccion{padding:34px 0 8px}
+.seccion{padding:26px 0 8px}
+.seccion[hidden]{display:none}
 .seccion-cab{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--tinta);padding-bottom:8px;margin-bottom:14px}
-.seccion-cab h2{font-size:46px}
+.seccion-cab h2{font-size:42px}
 .seccion-cab span{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);font-weight:600}
 .grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}
 .prod{display:flex;flex-direction:column;min-width:0}
+.prod[hidden]{display:none}
 .foto{aspect-ratio:928/1152;background:var(--gris);overflow:hidden;container-type:inline-size}
 .foto img{width:100%;height:100%;object-fit:cover}
 /* Tarjeta tipográfica para las prendas que todavía no tienen foto */
@@ -70,23 +91,23 @@ a{color:inherit}
 .muestras i{width:9cqi;height:9cqi;border:1px solid var(--tinta)}
 .info{padding-top:10px;display:flex;flex-direction:column;flex:1}
 .tipo{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue)}
-.prod h3{font-size:25px;margin-top:3px;overflow-wrap:break-word}
+.prod h3{font-size:24px;margin-top:3px;overflow-wrap:break-word}
 .det{font-size:13px;color:var(--tenue);margin-top:4px;line-height:1.35}
-.precio{font-weight:800;font-size:19px;margin-top:8px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.talles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
-.talle{font:700 13px var(--texto);min-width:44px;height:44px;padding:0 8px;background:transparent;color:var(--tinta);border:1px solid var(--tinta);border-radius:0;cursor:pointer}
+.precio{font-weight:800;font-size:18px;margin-top:8px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.talles{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 11px}
+.talle{font:700 12px var(--texto);min-width:38px;height:36px;padding:0 7px;background:transparent;color:var(--tinta);border:1px solid var(--tinta);border-radius:0;cursor:pointer}
 .talle[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
 .talle:focus-visible,.pedir:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
-.pedir{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:13px 4px;background:var(--tinta);color:var(--papel)}
+.pedir{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:12px 4px;background:var(--tinta);color:var(--papel);white-space:nowrap}
 .pedir:hover{background:#333}
 
 /* Combos */
 .combos{margin-top:44px;background:var(--tinta);color:var(--papel)}
 .combos>.wrap{padding:0;max-width:none}
-.combos-foto{aspect-ratio:633/843;max-height:640px;overflow:hidden}
+.combos-foto{aspect-ratio:633/843;max-height:560px;overflow:hidden}
 .combos-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .combos-texto{padding:30px 14px 36px}
-.combos h2{font-size:58px}
+.combos h2{font-size:56px}
 .combos .nota{margin-top:8px;color:#b4b3ae;font-size:14px}
 .combos ul{list-style:none;padding:0;margin-top:20px;border-top:1px solid #3a3a3a}
 .combos li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid #3a3a3a}
@@ -95,7 +116,7 @@ a{color:inherit}
 
 /* Guía de talles */
 .guia{padding:40px 0 10px}
-.guia h2{font-size:46px;border-bottom:1px solid var(--tinta);padding-bottom:8px}
+.guia h2{font-size:44px;border-bottom:1px solid var(--tinta);padding-bottom:8px}
 .guia p{color:var(--tenue);font-size:14px;margin:12px 0}
 .guia table{border-collapse:collapse;width:100%;max-width:560px;text-align:center;font-variant-numeric:tabular-nums}
 .guia th,.guia td{padding:11px 6px;border-bottom:1px solid var(--linea)}
@@ -104,190 +125,221 @@ a{color:inherit}
 
 /* Pie */
 footer{margin-top:48px;background:var(--tinta);color:var(--papel);padding:40px 0 46px}
-footer .logo img{height:74px;width:auto}
-footer .cambio{margin-top:26px;font-weight:800;font-size:20px}
-footer ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:8px;font-size:15px}
+footer .logo img{height:64px;width:auto}
+footer ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:8px;font-size:15px}
 footer ul a{text-underline-offset:3px}
-footer small{display:block;margin-top:26px;color:#8d8c88;font-size:12px}
+footer .cambio{color:#a3a29d;max-width:46ch}
+footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 
-@media (min-width:760px){
-  .wrap{padding:0 28px}
-  .barra .wrap{height:64px}
-  .barra .logo img{height:44px}
-  .barra nav .solo-ancho{display:inline}
-  .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .portada-foto{aspect-ratio:auto;height:min(86vh,760px)}
-  .portada-texto{padding:48px 40px;display:flex;flex-direction:column;justify-content:flex-end;border-left:1px solid var(--tinta)}
-  .portada h1{font-size:clamp(90px,10vw,150px)}
-  .atajos{justify-content:center}
-  .atajos a{flex:0 0 auto;padding:14px 26px}
-  .grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 18px}
-  .seccion{padding-top:52px}
-  .seccion-cab h2,.guia h2{font-size:64px}
-  .prod h3{font-size:30px}
-  .combos .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:0}
-  .combos-foto{aspect-ratio:auto;max-height:none;height:100%}
-  .combos-texto{padding:56px 48px;align-self:center}
-  .combos h2{font-size:80px}
-  footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:0 60px;align-items:end}
-  footer .cambio{margin-top:0}
+@media (max-width:389px){
+  .pedir{font-size:11px;letter-spacing:.02em}
+  .prod h3{font-size:22px}
 }
-@media (min-width:1100px){
-  .grilla{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (min-width:700px){
+  .wrap{padding:0 24px}
+  .entrada .wrap{padding:0 24px}
+  .entrada{padding-top:18px}
+  .destacado{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .destacado-foto{aspect-ratio:auto;height:300px}
+  .destacado-foto img{object-position:50% 14%}
+  .destacado-texto{padding:28px 32px}
+  .destacado .gotica{font-size:64px}
+  .fila{margin:0;padding:0 0 4px}
+  .marca{flex-basis:104px}
+  .grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}
+  .seccion{padding-top:40px}
+  .seccion-cab h2,.guia h2{font-size:56px}
+  .prod h3{font-size:28px}
+  .combos .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .combos-foto{aspect-ratio:auto;max-height:none;height:100%}
+  .combos-texto{padding:48px 40px;align-self:center}
+  .combos h2{font-size:72px}
+  footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:0 60px;align-items:end}
+  footer ul{margin-top:0}
+}
+@media (min-width:1024px){
+  .barra .wrap{height:64px}
+  .barra .logo img{height:42px}
+  .barra nav .solo-ancho{display:inline}
+  .destacado-foto{height:340px}
+  .destacado .gotica{font-size:80px}
+  .fila{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;overflow:visible}
+  .marca-txt span{font-size:22px}
+  .marca-todo span{font-size:30px}
+  .marca-nom{font-size:13px}
+  .grilla{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 18px}
+}
+@media (min-width:1500px){
+  .grilla{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .destacado-foto{height:380px}
 }
 </style>
 </head>
 <body>
+<p class="aviso">Villa Adelina · Pedidos por WhatsApp</p>
 <header class="barra"><div class="wrap">
-<!-- Logo original de la cuenta, tal cual (versión negra sobre fondo claro). -->
-<a class="logo" href="#" aria-label="Jiyuu, inicio"><img src="img/jiyuu_logo.png" alt="Jiyuu" width="1898" height="889"></a>
-<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a href="#combos">Combos</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
+<!-- Logo original de la cuenta, en vector y tal cual (versión negra sobre fondo claro). -->
+<a class="logo" href="#" aria-label="Jiyuu, inicio"><img src="img/jiyuu_logo.svg" alt="Jiyuu" width="1518" height="717"></a>
+<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a href="#combos">Combos</a><a class="solo-ancho" href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div></header>
 
 <main>
-<section class="portada">
-<div class="portada-foto"><img src="img/portada.jpg" alt="Remera Adidas Neón de frente y de espalda con short negro, en un pasaje con grafitis" width="928" height="1152" fetchpriority="high"></div>
-<div class="portada-texto">
-<h1>Ropa de calle</h1>
-<p class="bajada">Ropa urbana de marca para hombre, en Villa Adelina, zona norte. Elegí el talle y pedilo por WhatsApp.</p>
-<div class="datos">
-<div><b>Cambio de talle</b><span>Dentro de los 7 días</span></div>
-<div><b>Pedidos</b><span>Por WhatsApp</span></div>
-<div><b>Dónde estamos</b><span>En ferias</span></div>
-<div><b>Instagram</b><span><a href="https://www.instagram.com/jiyuuonline/" target="_blank" rel="noopener">@jiyuuonline</a></span></div>
+<h1 class="oculto">Jiyuu, ropa urbana de marca en Villa Adelina</h1>
+<section class="entrada"><div class="wrap">
+<a class="destacado" href="#catalogo" data-filtro="adidas-neon">
+<div class="destacado-foto"><img src="img/portada.jpg" alt="Remera Adidas Neón huevo y violeta, de frente y de espalda" width="928" height="1152" fetchpriority="high"></div>
+<div class="destacado-texto">
+<p class="eti">Remera oversize</p>
+<p class="gotica">Adidas Neón</p>
+<p class="dato">6 colores · <b>$ 28.000</b></p>
+<span class="ver">Ver los colores</span>
 </div>
+</a>
+</div></section>
+
+<section class="marcas" id="catalogo" aria-label="Filtrar por marca"><div class="wrap">
+<div class="marcas-cab"><h2>Marcas</h2><span>Tocá una para filtrar</span></div>
+<div class="fila">
+<button type="button" class="marca" data-marca="" aria-pressed="true"><span class="marca-img marca-todo"><span>Todo</span></span><span class="marca-nom">Todo</span><span class="marca-n">22</span></button>
+<button type="button" class="marca" data-marca="corteiz" aria-pressed="false"><span class="marca-img"><img src="img/corteiz_negra.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Corteiz</span><span class="marca-n">2</span></button>
+<button type="button" class="marca" data-marca="hellstar" aria-pressed="false"><span class="marca-img"><img src="img/hellstar_blanca.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Hellstar</span><span class="marca-n">1</span></button>
+<button type="button" class="marca" data-marca="emotions-never-die" aria-pressed="false"><span class="marca-img"><img src="img/emotions_never_die_negra.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Emotions Never Die</span><span class="marca-n">3</span></button>
+<button type="button" class="marca" data-marca="sp5der" aria-pressed="false"><span class="marca-img"><img src="img/sp5der_conjunto_negro_fucsia.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Sp5der</span><span class="marca-n">1</span></button>
+<button type="button" class="marca" data-marca="essentials" aria-pressed="false"><span class="marca-img"><img src="img/essentials_short_logo_negro.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Essentials</span><span class="marca-n">3</span></button>
+<button type="button" class="marca" data-marca="jordan" aria-pressed="false"><span class="marca-img marca-txt"><span>Jordan</span></span><span class="marca-nom">Jordan</span><span class="marca-n">4</span></button>
+<button type="button" class="marca" data-marca="calvin-klein" aria-pressed="false"><span class="marca-img marca-txt"><span>Calvin Klein</span></span><span class="marca-nom">Calvin Klein</span><span class="marca-n">2</span></button>
+<button type="button" class="marca" data-marca="adidas-neon" aria-pressed="false"><span class="marca-img marca-txt"><span>Adidas Neón</span></span><span class="marca-nom">Adidas Neón</span><span class="marca-n">6</span></button>
 </div>
-</section>
-<nav class="atajos" aria-label="Ir a"><a href="#remeras">Remeras</a><a href="#shorts">Shorts</a><a href="#conjuntos">Conjuntos</a><a href="#combos">Combos</a><a href="#talles">Talles</a></nav>
+</div></section>
 
 <section class="seccion" id="remeras"><div class="wrap">
-<div class="seccion-cab"><h2>Remeras</h2><span>15 modelos</span></div>
+<div class="seccion-cab"><h2>Remeras</h2><span class="cuenta">15 modelos</span></div>
 <div class="grilla">
-<article class="prod" data-wa="Hola, quiero la remera Corteiz (Negra)">
+<article class="prod" data-marca="hellstar" data-wa="Hola, quiero la remera Hellstar (Blanca)">
+<div class="foto"><img src="img/hellstar_blanca.jpg" alt="Remera Hellstar, Blanca" loading="lazy" width="900" height="1117"></div>
+<div class="info"><p class="tipo">Remera</p><h3>Hellstar</h3><p class="det">Blanca</p>
+<p class="precio">$ 35.000</p>
+<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Hellstar%20%28Blanca%29%2C%20talle%20XXL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<article class="prod" data-marca="corteiz" data-wa="Hola, quiero la remera Corteiz (Negra)">
 <div class="foto"><img src="img/corteiz_negra.jpg" alt="Remera Corteiz, Negra" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Corteiz</h3><p class="det">Negra</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Corteiz%20%28Negra%29%2C%20talle%20M%20/%20XL%20/%20XXL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-wa="Hola, quiero la remera Emotions Never Die (Negra)">
+<article class="prod" data-marca="emotions-never-die" data-wa="Hola, quiero la remera Emotions Never Die (Negra)">
 <div class="foto"><img src="img/emotions_never_die_negra.jpg" alt="Remera Emotions Never Die, Negra" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Emotions Never Die</h3><p class="det">Negra</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotions%20Never%20Die%20%28Negra%29%2C%20talle%20L%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-wa="Hola, quiero la remera Emotions Never Die (Blanca)">
+<article class="prod" data-marca="emotions-never-die" data-wa="Hola, quiero la remera Emotions Never Die (Blanca)">
 <div class="foto"><img src="img/emotions_never_die_blanca.jpg" alt="Remera Emotions Never Die, Blanca" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Emotions Never Die</h3><p class="det">Blanca</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotions%20Never%20Die%20%28Blanca%29%2C%20talle%20L%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-wa="Hola, quiero la remera Emotion angelito (Negra)">
+<article class="prod" data-marca="emotions-never-die" data-wa="Hola, quiero la remera Emotion angelito (Negra)">
 <div class="foto"><img src="img/emotion_angelito_negra.jpg" alt="Remera Emotion angelito, Negra" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Emotion angelito</h3><p class="det">Negra</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotion%20angelito%20%28Negra%29%2C%20talle%20M%20/%20L%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la Remera Adidas Neón (Negra / cian)">
+<article class="prod sin-foto" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Negra / cian)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera oversize</span><span class="placa-nom">Adidas Neón</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i><i style="background:#14c4e3"></i></span>Negra / cian</span></div></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Negra / cian</p>
 <p class="precio">$ 28.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Negra%20/%20cian%29%2C%20talle%20S%20/%20L" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la Remera Adidas Neón (Blanca / fucsia)">
+<article class="prod sin-foto" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Blanca / fucsia)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera oversize</span><span class="placa-nom">Adidas Neón</span><span class="placa-det"><span class="muestras"><i style="background:#ffffff"></i><i style="background:#f2338d"></i></span>Blanca / fucsia</span></div></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Blanca / fucsia</p>
 <p class="precio">$ 28.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Blanca%20/%20fucsia%29%2C%20talle%20S%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la Remera Adidas Neón (Verde / blanco)">
+<article class="prod sin-foto" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Verde / blanco)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera oversize</span><span class="placa-nom">Adidas Neón</span><span class="placa-det"><span class="muestras"><i style="background:#3bb54a"></i><i style="background:#ffffff"></i></span>Verde / blanco</span></div></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Verde / blanco</p>
 <p class="precio">$ 28.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Verde%20/%20blanco%29%2C%20talle%20M%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la Remera Adidas Neón (Huevo / violeta)">
+<article class="prod sin-foto" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Huevo / violeta)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera oversize</span><span class="placa-nom">Adidas Neón</span><span class="placa-det"><span class="muestras"><i style="background:#efe3c0"></i><i style="background:#7d55c7"></i></span>Huevo / violeta</span></div></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Huevo / violeta</p>
 <p class="precio">$ 28.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Huevo%20/%20violeta%29%2C%20talle%20L%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la Remera Adidas Neón (Negra / fucsia)">
+<article class="prod sin-foto" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Negra / fucsia)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera oversize</span><span class="placa-nom">Adidas Neón</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i><i style="background:#f2338d"></i></span>Negra / fucsia</span></div></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Negra / fucsia</p>
 <p class="precio">$ 28.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Negra%20/%20fucsia%29%2C%20talle%20L%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la Remera Adidas Neón (Blanca / cian)">
+<article class="prod sin-foto" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Blanca / cian)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera oversize</span><span class="placa-nom">Adidas Neón</span><span class="placa-det"><span class="muestras"><i style="background:#ffffff"></i><i style="background:#14c4e3"></i></span>Blanca / cian</span></div></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Blanca / cian</p>
 <p class="precio">$ 28.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Blanca%20/%20cian%29%2C%20talle%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la remera Jordan Flight (Roja / jumpman negro)">
+<article class="prod sin-foto" data-marca="jordan" data-wa="Hola, quiero la remera Jordan Flight (Roja / jumpman negro)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera</span><span class="placa-nom">Jordan Flight</span><span class="placa-det"><span class="muestras"><i style="background:#c8102e"></i><i style="background:#111111"></i></span>Roja / jumpman negro</span></div></div>
 <div class="info"><p class="tipo">Remera</p><h3>Jordan Flight</h3><p class="det">Roja / jumpman negro</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Jordan%20Flight%20%28Roja%20/%20jumpman%20negro%29%2C%20talle%20L" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la remera Calvin Klein «Est. 1968» (Blanca / negro y gris)">
+<article class="prod sin-foto" data-marca="calvin-klein" data-wa="Hola, quiero la remera Calvin Klein «Est. 1968» (Blanca / negro y gris)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera</span><span class="placa-nom">Calvin Klein «Est. 1968»</span><span class="placa-det"><span class="muestras"><i style="background:#ffffff"></i><i style="background:#111111"></i><i style="background:#8c8c8c"></i></span>Blanca / negro y gris</span></div></div>
 <div class="info"><p class="tipo">Remera</p><h3>Calvin Klein «Est. 1968»</h3><p class="det">Blanca / negro y gris</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Calvin%20Klein%20%C2%ABEst.%201968%C2%BB%20%28Blanca%20/%20negro%20y%20gris%29%2C%20talle%20L" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la remera Calvin Klein Jeans (Blanca / negro)">
+<article class="prod sin-foto" data-marca="calvin-klein" data-wa="Hola, quiero la remera Calvin Klein Jeans (Blanca / negro)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera</span><span class="placa-nom">Calvin Klein Jeans</span><span class="placa-det"><span class="muestras"><i style="background:#ffffff"></i><i style="background:#111111"></i></span>Blanca / negro</span></div></div>
 <div class="info"><p class="tipo">Remera</p><h3>Calvin Klein Jeans</h3><p class="det">Blanca / negro</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Calvin%20Klein%20Jeans%20%28Blanca%20/%20negro%29%2C%20talle%20L" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la remera Jordan Air (Blanca / jumpman rojo)">
+<article class="prod sin-foto" data-marca="jordan" data-wa="Hola, quiero la remera Jordan Air (Blanca / jumpman rojo)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera</span><span class="placa-nom">Jordan Air</span><span class="placa-det"><span class="muestras"><i style="background:#ffffff"></i><i style="background:#c8102e"></i></span>Blanca / jumpman rojo</span></div></div>
 <div class="info"><p class="tipo">Remera</p><h3>Jordan Air</h3><p class="det">Blanca / jumpman rojo</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Jordan%20Air%20%28Blanca%20/%20jumpman%20rojo%29%2C%20talle%20L" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero la remera Hellstar (Blanca)">
-<div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera</span><span class="placa-nom">Hellstar</span><span class="placa-det"><span class="muestras"><i style="background:#ffffff"></i></span>Blanca</span></div></div>
-<div class="info"><p class="tipo">Remera</p><h3>Hellstar</h3><p class="det">Blanca</p>
-<p class="precio">$ 35.000</p>
-<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div>
-<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Hellstar%20%28Blanca%29%2C%20talle%20XXL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 </div></div></section>
 <section class="seccion" id="shorts"><div class="wrap">
-<div class="seccion-cab"><h2>Shorts</h2><span>6 modelos</span></div>
+<div class="seccion-cab"><h2>Shorts</h2><span class="cuenta">6 modelos</span></div>
 <div class="grilla">
-<article class="prod" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira negra, logo negro)">
+<article class="prod" data-marca="essentials" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira negra, logo negro)">
 <div class="foto"><img src="img/essentials_short_logo_negro.jpg" alt="Short de algodón Essentials, Negro, tira negra, logo negro" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Essentials</h3><p class="det">Negro, tira negra, logo negro</p>
 <p class="precio">$ 32.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20negra%2C%20logo%20negro%29%2C%20talle%20XXL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero el short de básquet Jordan Diamond (Negro / blanco)">
+<article class="prod sin-foto" data-marca="jordan" data-wa="Hola, quiero el short de básquet Jordan Diamond (Negro / blanco)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Short de básquet</span><span class="placa-nom">Jordan Diamond</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i><i style="background:#ffffff"></i></span>Negro / blanco</span></div></div>
 <div class="info"><p class="tipo">Short de básquet</p><h3>Jordan Diamond</h3><p class="det">Negro / blanco</p>
 <p class="precio">$ 32.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20b%C3%A1squet%20Jordan%20Diamond%20%28Negro%20/%20blanco%29%2C%20talle%20M%20/%20XXL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero el short de básquet Jordan Diamond (Blanco / negro)">
+<article class="prod sin-foto" data-marca="jordan" data-wa="Hola, quiero el short de básquet Jordan Diamond (Blanco / negro)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Short de básquet</span><span class="placa-nom">Jordan Diamond</span><span class="placa-det"><span class="muestras"><i style="background:#ffffff"></i><i style="background:#111111"></i></span>Blanco / negro</span></div></div>
 <div class="info"><p class="tipo">Short de básquet</p><h3>Jordan Diamond</h3><p class="det">Blanco / negro</p>
 <p class="precio">$ 32.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20b%C3%A1squet%20Jordan%20Diamond%20%28Blanco%20/%20negro%29%2C%20talle%20M%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero el short de algodón Corteiz (Negro, logo negro)">
+<article class="prod sin-foto" data-marca="corteiz" data-wa="Hola, quiero el short de algodón Corteiz (Negro, logo negro)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Short de algodón</span><span class="placa-nom">Corteiz</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i></span>Negro, logo negro</span></div></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Corteiz</h3><p class="det">Negro, logo negro</p>
 <p class="precio">$ 32.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Corteiz%20%28Negro%2C%20logo%20negro%29%2C%20talle%20XL%20/%20XXL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira blanca)">
+<article class="prod sin-foto" data-marca="essentials" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira blanca)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Short de algodón</span><span class="placa-nom">Essentials</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i><i style="background:#ffffff"></i></span>Negro, tira blanca</span></div></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Essentials</h3><p class="det">Negro, tira blanca</p>
 <p class="precio">$ 32.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20blanca%29%2C%20talle%20L" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira negra, logo blanco)">
+<article class="prod sin-foto" data-marca="essentials" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira negra, logo blanco)">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Short de algodón</span><span class="placa-nom">Essentials</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i><i style="background:#ffffff"></i></span>Negro, tira negra, logo blanco</span></div></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Essentials</h3><p class="det">Negro, tira negra, logo blanco</p>
 <p class="precio">$ 32.000</p>
@@ -295,9 +347,9 @@ footer small{display:block;margin-top:26px;color:#8d8c88;font-size:12px}
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20negra%2C%20logo%20blanco%29%2C%20talle%20XXL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 </div></div></section>
 <section class="seccion" id="conjuntos"><div class="wrap">
-<div class="seccion-cab"><h2>Conjuntos</h2><span>1 modelo</span></div>
+<div class="seccion-cab"><h2>Conjuntos</h2><span class="cuenta">1 modelo</span></div>
 <div class="grilla">
-<article class="prod" data-wa="Hola, quiero el conjunto remera + short Sp5der (Negro, telaraña fucsia y letras blancas con strass)">
+<article class="prod" data-marca="sp5der" data-wa="Hola, quiero el conjunto remera + short Sp5der (Negro, telaraña fucsia y letras blancas con strass)">
 <div class="foto"><img src="img/sp5der_conjunto_negro_fucsia.jpg" alt="Conjunto remera + short Sp5der, Negro, telaraña fucsia y letras blancas con strass" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Conjunto remera + short</p><h3>Sp5der</h3><p class="det">Negro, telaraña fucsia y letras blancas con strass</p>
 <p class="precio">$ 55.000</p>
@@ -318,6 +370,7 @@ footer small{display:block;margin-top:26px;color:#8d8c88;font-size:12px}
 <li><span>2 remeras básicas Jordan o Calvin Klein</span><b>$ 40.000</b></li>
 </ul>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20armar%20un%20combo" target="_blank" rel="noopener">Armar un combo por WhatsApp</a>
+<p class="cambio">Cambio de talle dentro de los 7 días, con la prenda sin uso: sin lavar, sin manchas ni olor.</p>
 </div>
 </div></section>
 
@@ -338,20 +391,21 @@ footer small{display:block;margin-top:26px;color:#8d8c88;font-size:12px}
 </main>
 
 <footer><div class="wrap">
-<!-- Logo original de la cuenta, tal cual (versión blanca sobre fondo oscuro). -->
-<a class="logo" href="#" aria-label="Volver arriba"><img src="img/jiyuu_logo_blanco.png" alt="Jiyuu" width="1898" height="889" loading="lazy"></a>
+<!-- Logo original de la cuenta, en vector y tal cual (versión blanca sobre fondo oscuro). -->
+<a class="logo" href="#" aria-label="Volver arriba"><img src="img/jiyuu_logo_blanco.svg" alt="Jiyuu" width="1518" height="717" loading="lazy"></a>
 <div>
-<p class="cambio">Cambio de talle en 7 días</p>
 <ul>
 <li><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp 11 3755-8056</a></li>
 <li><a href="https://www.instagram.com/jiyuuonline/" target="_blank" rel="noopener">Instagram @jiyuuonline</a></li>
 <li>Villa Adelina, zona norte</li>
 </ul>
-</div>
+<p class="cambio">Cambio de talle dentro de los 7 días, con la prenda sin uso: sin lavar, sin manchas ni olor.</p>
 <small>Las fotos de producto son de referencia y fueron generadas a partir de las prendas reales.</small>
+</div>
 </div></footer>
 
 <script>
+// Talles: arman el mensaje de WhatsApp de cada prenda.
 document.querySelectorAll(".prod").forEach(function(p){
   var a=p.querySelector(".pedir"),base=a.getAttribute("href"),pref=p.dataset.wa;
   p.querySelectorAll(".talle").forEach(function(b){
@@ -362,6 +416,18 @@ document.querySelectorAll(".prod").forEach(function(p){
     });
   });
 });
+// Marcas: filtran la grilla sin recargar.
+function filtrar(m){
+  document.querySelectorAll(".marca").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.marca===m)});
+  document.querySelectorAll(".seccion").forEach(function(s){
+    var n=0;
+    s.querySelectorAll(".prod").forEach(function(p){var ve=!m||p.dataset.marca===m;p.hidden=!ve;if(ve)n++});
+    s.hidden=n===0;
+    s.querySelector(".cuenta").textContent=n+(n===1?" modelo":" modelos");
+  });
+}
+document.querySelectorAll(".marca").forEach(function(b){b.addEventListener("click",function(){filtrar(b.dataset.marca)})});
+document.querySelectorAll("[data-filtro]").forEach(function(a){a.addEventListener("click",function(){filtrar(a.dataset.filtro)})});
 </script>
 </body>
 </html>
