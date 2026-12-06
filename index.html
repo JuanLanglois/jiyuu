@@ -119,16 +119,21 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .guia{padding:40px 0 10px}
 .guia h2{font-size:44px;border-bottom:1px solid var(--tinta);padding-bottom:8px}
 .guia p{color:var(--tenue);font-size:14px;margin:12px 0}
-.guia table{border-collapse:collapse;width:100%;max-width:560px;text-align:center;font-variant-numeric:tabular-nums}
-.guia th,.guia td{padding:11px 6px;border-bottom:1px solid var(--linea)}
-.guia th{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);font-weight:700}
+.guia table{border-collapse:collapse;width:100%;max-width:640px;text-align:center;font-variant-numeric:tabular-nums;font-size:19px}
+.guia th,.guia td{padding:16px 8px;border-bottom:1px solid var(--linea)}
+.guia th{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);font-weight:700}
 .guia td:first-child,.guia th:first-child{text-align:left;font-weight:800}
 .guia th:not(:first-child){color:var(--tinta)}
-.ficha{display:block;width:100%;max-width:260px;height:auto;margin:6px auto 14px}
-.guia .guia-nota{font-size:12px;margin-top:10px}
+.ficha{display:block;width:100%;max-width:340px;height:auto;margin:6px auto 18px}
+.guia .guia-nota{font-size:13px;margin-top:12px}
+.rangos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 26px;max-width:640px}
+.rango{border:1px solid var(--tinta);padding:14px 16px}
+.rango b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);margin-bottom:4px}
+.rango span{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.guia .rango p{margin:6px 0 0;font-size:13px}
 @media (min-width:700px){
-  .guia-cuerpo{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,560px);gap:56px;align-items:center}
-  .ficha{max-width:340px;margin:0}
+  .guia-cuerpo{display:grid;grid-template-columns:minmax(280px,440px) minmax(0,640px);gap:64px;align-items:center}
+  .ficha{max-width:440px;margin:0}
 }
 
 /* Pie */
@@ -199,7 +204,7 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <div class="destacado-texto">
 <p class="eti">Remera oversize</p>
 <p class="gotica">Adidas Neón</p>
-<p class="dato">6 colores · <b>$ 28.000</b></p>
+<p class="dato">7 colores · <b>$ 28.000</b></p>
 <span class="ver">Ver los colores</span>
 </div>
 </a>
@@ -208,25 +213,26 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <section class="marcas" id="catalogo" aria-label="Filtrar por marca"><div class="wrap">
 <div class="marcas-cab"><h2>Marcas</h2><span>Tocá una para filtrar</span></div>
 <div class="fila">
-<button type="button" class="marca" data-marca="" aria-pressed="true"><span class="marca-img marca-todo"><span>Todo</span></span><span class="marca-nom">Todo</span><span class="marca-n">39</span></button>
+<button type="button" class="marca" data-marca="" aria-pressed="true"><span class="marca-img marca-todo"><span>Todo</span></span><span class="marca-nom">Todo</span><span class="marca-n">44</span></button>
 <button type="button" class="marca" data-marca="corteiz" aria-pressed="false"><span class="marca-img"><img src="img/corteiz_negra.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Corteiz</span><span class="marca-n">2</span></button>
 <button type="button" class="marca" data-marca="hellstar" aria-pressed="false"><span class="marca-img"><img src="img/hellstar_blanca.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Hellstar</span><span class="marca-n">3</span></button>
 <button type="button" class="marca" data-marca="emotions-never-die" aria-pressed="false"><span class="marca-img"><img src="img/emotions_never_die_negra.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Emotions Never Die</span><span class="marca-n">4</span></button>
 <button type="button" class="marca" data-marca="sp5der" aria-pressed="false"><span class="marca-img"><img src="img/sp5der_conjunto_negro_fucsia.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Sp5der</span><span class="marca-n">1</span></button>
-<button type="button" class="marca" data-marca="essentials" aria-pressed="false"><span class="marca-img"><img src="img/essentials_short_tira_blanca.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Essentials</span><span class="marca-n">3</span></button>
+<button type="button" class="marca" data-marca="essentials" aria-pressed="false"><span class="marca-img"><img src="img/essentials_short_tira_blanca.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Essentials</span><span class="marca-n">5</span></button>
 <button type="button" class="marca" data-marca="jordan" aria-pressed="false"><span class="marca-img"><img src="img/jordan_flight_roja.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Jordan</span><span class="marca-n">4</span></button>
 <button type="button" class="marca" data-marca="calvin-klein" aria-pressed="false"><span class="marca-img"><img src="img/ck_est1968_blanca.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Calvin Klein</span><span class="marca-n">2</span></button>
 <button type="button" class="marca" data-marca="amiri" aria-pressed="false"><span class="marca-img"><img src="img/amiri_jean_negro_strass.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Amiri</span><span class="marca-n">3</span></button>
+<button type="button" class="marca" data-marca="syna-world" aria-pressed="false"><span class="marca-img marca-txt"><span>Syna World</span></span><span class="marca-nom">Syna World</span><span class="marca-n">1</span></button>
 <button type="button" class="marca" data-marca="valley-dreams" aria-pressed="false"><span class="marca-img"><img src="img/valley_dreams_jean_celeste.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Valley Dreams</span><span class="marca-n">2</span></button>
 <button type="button" class="marca" data-marca="dsquared2" aria-pressed="false"><span class="marca-img"><img src="img/dsquared2_jean_celeste.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Dsquared2</span><span class="marca-n">1</span></button>
 <button type="button" class="marca" data-marca="purple-brand" aria-pressed="false"><span class="marca-img"><img src="img/purple_brand_jean_celeste.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Purple Brand</span><span class="marca-n">1</span></button>
 <button type="button" class="marca" data-marca="adidas-03" aria-pressed="false"><span class="marca-img"><img src="img/adidas_03_short_negro.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Adidas 03</span><span class="marca-n">2</span></button>
-<button type="button" class="marca" data-marca="adidas-neon" aria-pressed="false"><span class="marca-img"><img src="img/adidas_neon_negra_cian.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Adidas Neón</span><span class="marca-n">6</span></button>
+<button type="button" class="marca" data-marca="adidas-neon" aria-pressed="false"><span class="marca-img"><img src="img/adidas_neon_negra_cian.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Adidas Neón</span><span class="marca-n">7</span></button>
 </div>
 </div></section>
 
 <section class="seccion" id="remeras"><div class="wrap">
-<div class="seccion-cab"><h2>Remeras</h2><span class="cuenta">15 modelos</span></div>
+<div class="seccion-cab"><h2>Remeras</h2><span class="cuenta">19 modelos</span></div>
 <div class="grilla">
 <article class="prod" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Negra / cian)">
 <div class="foto"><img src="img/adidas_neon_negra_cian.jpg" alt="Remera oversize Adidas Neón, Negra / cian" loading="lazy" width="900" height="1117"></div>
@@ -238,8 +244,8 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <div class="foto"><img src="img/adidas_neon_blanca_fucsia.jpg" alt="Remera oversize Adidas Neón, Blanca / fucsia" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Blanca / fucsia</p>
 <p class="precio">$ 28.000</p>
-<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
-<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Blanca%20/%20fucsia%29%2C%20talle%20S%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Blanca%20/%20fucsia%29%2C%20talle%20S%20/%20M%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 <article class="prod" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Verde / blanco)">
 <div class="foto"><img src="img/adidas_neon_verde_blanco.jpg" alt="Remera oversize Adidas Neón, Verde / blanco" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Verde / blanco</p>
@@ -256,8 +262,8 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <div class="foto"><img src="img/adidas_neon_negra_fucsia.jpg" alt="Remera oversize Adidas Neón, Negra / fucsia" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Negra / fucsia</p>
 <p class="precio">$ 28.000</p>
-<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
-<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Negra%20/%20fucsia%29%2C%20talle%20L%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Negra%20/%20fucsia%29%2C%20talle%20S%20/%20M%20/%20L%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 <article class="prod" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Blanca / cian)">
 <div class="foto"><img src="img/adidas_neon_blanca_cian.jpg" alt="Remera oversize Adidas Neón, Blanca / cian" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Blanca / cian</p>
@@ -318,9 +324,33 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotion%20angelito%20%28Negra%29%2C%20talle%20M%20/%20L%20/%20XL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<article class="prod sin-foto" data-marca="essentials" data-wa="Hola, quiero la remera talle especial Essentials con vivos (Negra / vivos blancos)">
+<div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera talle especial</span><span class="placa-nom">Essentials con vivos</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i></span>Negra / vivos blancos</span></div></div>
+<div class="info"><p class="tipo">Remera talle especial</p><h3>Essentials con vivos</h3><p class="det">Negra / vivos blancos</p>
+<p class="precio">$ 38.000</p>
+<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="8" aria-pressed="false">8</button></div>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20talle%20especial%20Essentials%20con%20vivos%20%28Negra%20/%20vivos%20blancos%29%2C%20talle%208" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<article class="prod sin-foto" data-marca="essentials" data-wa="Hola, quiero la remera talle especial Essentials con vivos (Blanca / vivos negros)">
+<div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera talle especial</span><span class="placa-nom">Essentials con vivos</span><span class="placa-det"><span class="muestras"><i style="background:#ffffff"></i></span>Blanca / vivos negros</span></div></div>
+<div class="info"><p class="tipo">Remera talle especial</p><h3>Essentials con vivos</h3><p class="det">Blanca / vivos negros</p>
+<p class="precio">$ 38.000</p>
+<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="8" aria-pressed="false">8</button></div>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20talle%20especial%20Essentials%20con%20vivos%20%28Blanca%20/%20vivos%20negros%29%2C%20talle%208" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<article class="prod sin-foto" data-marca="lisa" data-wa="Hola, quiero la remera talle especial Lisa (Negra)">
+<div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera talle especial</span><span class="placa-nom">Lisa</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i></span>Negra</span></div></div>
+<div class="info"><p class="tipo">Remera talle especial</p><h3>Lisa</h3><p class="det">Negra</p>
+<p class="precio">$ 27.000</p>
+<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="6" aria-pressed="false">6</button><button type="button" class="talle" data-t="7" aria-pressed="false">7</button><button type="button" class="talle" data-t="8" aria-pressed="false">8</button></div>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20talle%20especial%20Lisa%20%28Negra%29%2C%20talle%206%20/%207%20/%208" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<article class="prod sin-foto" data-marca="adidas-neon" data-wa="Hola, quiero la Remera Adidas Neón (Gris)">
+<div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera oversize</span><span class="placa-nom">Adidas Neón</span><span class="placa-det"><span class="muestras"><i style="background:#8c8c8c"></i></span>Gris</span></div></div>
+<div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Gris</p>
+<p class="precio">$ 28.000</p>
+<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button></div>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20Remera%20Adidas%20Ne%C3%B3n%20%28Gris%29%2C%20talle%20S" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 </div></div></section>
 <section class="seccion" id="shorts"><div class="wrap">
-<div class="seccion-cab"><h2>Shorts</h2><span class="cuenta">23 modelos</span></div>
+<div class="seccion-cab"><h2>Shorts</h2><span class="cuenta">24 modelos</span></div>
 <div class="grilla">
 <article class="prod" data-marca="jordan" data-wa="Hola, quiero el short de básquet Jordan Diamond (Negro / blanco)">
 <div class="foto"><img src="img/jordan_diamond_negro.jpg" alt="Short de básquet Jordan Diamond, Negro / blanco" loading="lazy" width="900" height="1117"></div>
@@ -460,6 +490,12 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <p class="precio consultar">Consultá precio y talle</p>
 <div class="talles" role="group" aria-label="Talles disponibles"></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20b%C3%A1squet%20Adidas%2003%20%28Blanco%29.%20%C2%BFQu%C3%A9%20precio%20y%20talles%20ten%C3%A9s%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<article class="prod sin-foto" data-marca="syna-world" data-wa="Hola, quiero el short de algodón Syna World (Negro, logo grafiti blanco)">
+<div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Short de algodón</span><span class="placa-nom">Syna World</span><span class="placa-det"><span class="muestras"><i style="background:#111111"></i><i style="background:#ffffff"></i></span>Negro, logo grafiti blanco</span></div></div>
+<div class="info"><p class="tipo">Short de algodón</p><h3>Syna World</h3><p class="det">Negro, logo grafiti blanco</p>
+<p class="precio">$ 32.000</p>
+<div class="talles" role="group" aria-label="Talles disponibles"><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Syna%20World%20%28Negro%2C%20logo%20grafiti%20blanco%29%2C%20talle%20XXL" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 </div></div></section>
 <section class="seccion" id="conjuntos"><div class="wrap">
 <div class="seccion-cab"><h2>Conjuntos</h2><span class="cuenta">1 modelo</span></div>
@@ -491,7 +527,11 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 
 <section class="guia" id="talles"><div class="wrap">
 <h2>Guía de talles</h2>
-<p>Remeras oversize, medidas en centímetros.</p>
+<div class="rangos">
+<div class="rango"><b>Talles normales</b><span>S a XL</span></div>
+<div class="rango"><b>Talles especiales</b><span>6 al 16</span><p>Pasanos tu medida por WhatsApp y te decimos cuál te va.</p></div>
+</div>
+<p>Remeras oversize, talles normales. Medidas en centímetros.</p>
 <div class="guia-cuerpo">
 <!-- Dibujo de ficha técnica hecho a mano: remera oversize de frente, A = largo, B = ancho. -->
 <svg class="ficha" viewBox="24 30 252 250" role="img" aria-labelledby="ficha-t">
@@ -522,8 +562,6 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <tr><td>M</td><td>73</td><td>58</td></tr>
 <tr><td>L</td><td>75</td><td>60</td></tr>
 <tr><td>XL</td><td>77</td><td>62</td></tr>
-<tr><td>XXL</td><td>79</td><td>64</td></tr>
-<tr><td>XXXL</td><td>83</td><td>68</td></tr>
 </tbody></table>
 <p class="guia-nota">Medidas en cm, con la prenda apoyada plana. Pueden variar 1 o 2 cm.</p>
 </div>
