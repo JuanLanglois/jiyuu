@@ -85,6 +85,18 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .marca:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
 
 
+
+/* Feria: texto y mapa. El mapa va en gris para que no rompa la paleta; vuelve al color al tocarlo. */
+.feria{padding-top:48px}
+.feria .wrap{display:grid;gap:18px}
+.feria h2{font-size:56px;line-height:1}
+.feria .eti{font:700 11px var(--texto);text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);margin-bottom:4px}
+.feria-lugar{font:700 17px/1.35 var(--texto);margin-top:12px}
+.feria-nota{color:var(--tenue);margin:10px 0 18px;max-width:46ch}
+.feria-mapa{border:1px solid var(--tinta);aspect-ratio:4/3;overflow:hidden}
+.feria-mapa iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1) contrast(1.05);transition:filter .3s}
+.feria-mapa:hover iframe,.feria-mapa:focus-within iframe{filter:none}
+@media (min-width:768px){.feria .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px}.feria h2{font-size:72px}.feria-mapa{aspect-ratio:16/10}}
 /* Barra de filtros: tres desplegables nativos (en el celular abren la rueda del sistema). */
 .filtros{padding:18px 0 4px}
 .filtros-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
@@ -259,7 +271,7 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <header class="barra"><div class="wrap">
 <!-- Logo original de la cuenta, en vector y tal cual (versión negra sobre fondo claro). -->
 <a class="logo" href="#" aria-label="Jiyuu, inicio"><img src="img/jiyuu_logo.svg" alt="Jiyuu" width="1518" height="717"></a>
-<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#verano">Verano</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a class="solo-ancho" href="#encargo">Por encargo</a><a href="#combos">Combos</a><a href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
+<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#verano">Verano</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a class="solo-ancho" href="#encargo">Por encargo</a><a href="#feria">Feria</a><a href="#combos">Combos</a><a href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div></header>
 
 
@@ -707,6 +719,16 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 </div>
 </div>
 </div></section>
+<section class="feria" id="feria"><div class="wrap">
+<div class="feria-texto">
+<p class="eti">Los domingos</p>
+<h2>Feria</h2>
+<p class="feria-lugar">Feria Comunitaria Sarratea y Las Vías<br>Moisés Lebensohn 1200, Villa Adelina · al lado de las vías del Belgrano Norte</p>
+<p class="feria-nota">Vení a ver la ropa, probártela y llevártela en el momento. Si buscás algo puntual, avisanos por WhatsApp y te lo separamos.</p>
+<a class="pedir" href="https://www.google.com/maps/search/?api=1&query=Feria+Comunitaria+Sarratea+y+Las+V%C3%ADas,+Villa+Adelina" target="_blank" rel="noopener">Cómo llegar</a>
+</div>
+<div class="feria-mapa"><iframe title="Mapa de la feria de Villa Adelina" src="https://www.google.com/maps?q=Feria+Comunitaria+Sarratea+y+Las+V%C3%ADas,+Villa+Adelina&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -716,7 +738,7 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <ul>
 <li><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp 11 3755-8056</a></li>
 <li><a href="https://www.instagram.com/jiyuuonline/" target="_blank" rel="noopener">Instagram @jiyuuonline</a></li>
-<li>Villa Adelina, zona norte</li>
+<li><a href="#feria">Feria: domingos en Sarratea y Las Vías, Villa Adelina</a></li>
 </ul>
 <p class="cambio">Cambio de talle dentro de los 7 días, con la prenda sin uso: sin lavar, sin manchas ni olor.</p>
 <small>Las fotos de producto son de referencia y fueron generadas a partir de las prendas reales.</small>
