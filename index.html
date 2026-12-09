@@ -81,6 +81,16 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .marca[aria-pressed=true] .marca-img{outline-color:var(--tinta);outline-width:3px}
 .marca[aria-pressed=true] .marca-nom{text-decoration:underline;text-underline-offset:3px}
 .marca:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+
+/* Marcas como índice de texto: las fotos ya están en el catálogo, acá sólo se filtra. */
+.marcas .fila{gap:0 2px;margin-bottom:6px}
+.marca{flex:0 0 auto;flex-direction:row;align-items:baseline;gap:5px;padding:9px 12px;border:1px solid transparent}
+.marca .marca-img{display:none}
+.marca-nom{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.marca-n{font-size:11px;margin:0}
+.marca:hover .marca-nom{text-decoration:underline;text-underline-offset:3px}
+.marca[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta)}
+.marca[aria-pressed=true] .marca-nom,.marca[aria-pressed=true] .marca-n{color:var(--papel);text-decoration:none}
 .cambio{margin-top:14px;font-size:12px;color:var(--tenue);line-height:1.4}
 .combos .cambio{color:#a3a29d}
 
@@ -93,6 +103,7 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .seccion[hidden]{display:none}
 .seccion-cab{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--tinta);padding-bottom:8px;margin-bottom:14px}
 .seccion-cab h2{font-size:42px}
+.seccion-nota{margin:-4px 0 16px;font:500 14px var(--texto);color:var(--tenue)}
 .seccion-cab span{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);font-weight:600}
 .grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}
 .prod{display:flex;flex-direction:column;min-width:0}
@@ -195,7 +206,6 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
   .destacado-texto{padding:28px 32px}
   .destacado .gotica{font-size:64px}
   .fila{margin:0;padding:0 0 4px}
-  .marca{flex-basis:104px}
   .grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}
   .seccion{padding-top:40px}
   .seccion-cab h2,.guia h2{font-size:56px}
@@ -215,7 +225,7 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
   .barra nav .solo-ancho{display:inline}
   .destacado-foto{height:340px}
   .destacado .gotica{font-size:80px}
-  .fila{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;overflow:visible}
+  .fila{flex-wrap:wrap;overflow:visible}
   .marca-txt span{font-size:22px}
   .marca-todo span{font-size:30px}
   .marca-nom{font-size:13px}
@@ -232,9 +242,9 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <header class="barra"><div class="wrap">
 <!-- Logo original de la cuenta, en vector y tal cual (versión negra sobre fondo claro). -->
 <a class="logo" href="#" aria-label="Jiyuu, inicio"><img src="img/jiyuu_logo.svg" alt="Jiyuu" width="1518" height="717"></a>
-<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a class="solo-ancho" href="#encargo">Por encargo</a><a href="#combos">Combos</a><a class="solo-ancho" href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
+<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#verano">Verano</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a class="solo-ancho" href="#encargo">Por encargo</a><a href="#combos">Combos</a><a class="solo-ancho" href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div></header>
-<nav class="subnav" aria-label="Ir a una sección"><a href="#catalogo" data-filtro="">Todo</a><a href="#remeras">Remeras</a><a href="#shorts">Shorts</a><a href="#encargo">Por encargo</a><a href="#talles">Talles</a></nav>
+<nav class="subnav" aria-label="Ir a una sección"><a href="#catalogo" data-filtro="">Todo</a><a href="#remeras">Remeras</a><a href="#shorts">Shorts</a><a href="#verano">Verano</a><a href="#encargo">Por encargo</a><a href="#talles">Talles</a></nav>
 
 <main>
 <h1 class="oculto">Jiyuu, ropa urbana de marca en Villa Adelina</h1>
@@ -399,7 +409,7 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Adidas%20Ne%C3%B3n%20%28Verde%20/%20blanco%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas_neon_verde_blanco.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 </div></div></section>
 <section class="seccion" id="shorts"><div class="wrap">
-<div class="seccion-cab"><h2>Shorts</h2><span class="cuenta">14 modelos</span></div>
+<div class="seccion-cab"><h2>Shorts</h2><span class="cuenta">12 modelos</span></div>
 <div class="grilla">
 <article class="prod" data-marca="jordan" id="jordan_diamond_negro" data-wa="Hola, quiero el short de básquet Jordan Diamond (Negro / blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_diamond_negro.html">
 <div class="foto"><img src="img/jordan_diamond_negro.jpg" alt="Short de básquet Jordan Diamond, Negro / blanco, de frente" loading="lazy" width="900" height="1117"></div>
@@ -437,18 +447,6 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Gris%2C%20logo%20negro%2C%20cord%C3%B3n%20blanco%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_gris.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="summer-palmeras" id="malla_negra_palmeras" data-wa="Hola, quiero la malla talle especial Summer palmeras (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/malla_negra_palmeras.html">
-<div class="foto"><img src="img/malla_negra_palmeras.jpg" alt="Malla talle especial Summer palmeras, Negra, de frente" loading="lazy" width="900" height="1117"></div>
-<div class="info"><p class="tipo">Malla talle especial</p><h3>Summer palmeras</h3><p class="det">Negra</p>
-<p class="precio">$ 25.000</p>
-<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="6" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">6</button><button type="button" class="talle falta" data-t="7" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">7</button><button type="button" class="talle falta" data-t="8" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">8</button><button type="button" class="talle" data-t="9" aria-pressed="false">9</button><button type="button" class="talle" data-t="10" aria-pressed="false">10</button></div><a class="guia-link" href="#talles">Guía de talles</a>
-<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20malla%20talle%20especial%20Summer%20palmeras%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/malla_negra_palmeras.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="summer-palmeras" id="malla_gris_palmeras" data-wa="Hola, quiero la malla talle especial Summer palmeras (Gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/malla_gris_palmeras.html">
-<div class="foto"><img src="img/malla_gris_palmeras.jpg" alt="Malla talle especial Summer palmeras, Gris, de frente" loading="lazy" width="900" height="1117"></div>
-<div class="info"><p class="tipo">Malla talle especial</p><h3>Summer palmeras</h3><p class="det">Gris</p>
-<p class="precio">$ 25.000</p>
-<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="6" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">6</button><button type="button" class="talle falta" data-t="7" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">7</button><button type="button" class="talle falta" data-t="8" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">8</button><button type="button" class="talle" data-t="9" aria-pressed="false">9</button><button type="button" class="talle" data-t="10" aria-pressed="false">10</button></div><a class="guia-link" href="#talles">Guía de talles</a>
-<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20malla%20talle%20especial%20Summer%20palmeras%20%28Gris%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/malla_gris_palmeras.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 <article class="prod" data-marca="emotions-never-die" id="emotion_short_strass_negro" data-wa="Hola, quiero el short de algodón Emotions Never Die (Negro, letras con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotion_short_strass_negro.html">
 <div class="foto"><img src="img/emotion_short_strass_negro.jpg" alt="Short de algodón Emotions Never Die, Negro, letras con strass, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Emotions Never Die</h3><p class="det">Negro, letras con strass</p>
@@ -485,6 +483,23 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <p class="precio">$ 35.000</p><p class="precio consultar">Sin stock ahora · lo traemos a pedido</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="Único" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">Único</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Amiri%20%28Negro%20con%20strass%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/amiri_short_negro_strass.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+</div></div></section>
+<section class="seccion" id="verano"><div class="wrap">
+<div class="seccion-cab"><h2>Verano</h2><span class="cuenta">2 modelos</span></div>
+<p class="seccion-nota">Mallas en talle común, del S al XL, y en talle especial, del 6 al 10.</p>
+<div class="grilla">
+<article class="prod" data-marca="summer-palmeras" id="malla_negra_palmeras" data-wa="Hola, quiero la malla Summer palmeras (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/malla_negra_palmeras.html">
+<div class="foto"><img src="img/malla_negra_palmeras.jpg" alt="Malla Summer palmeras, Negra, de frente" loading="lazy" width="900" height="1117"></div>
+<div class="info"><p class="tipo">Malla</p><h3>Summer palmeras</h3><p class="det">Negra</p>
+<p class="precio">$ 25.000</p>
+<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="6" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">6</button><button type="button" class="talle falta" data-t="7" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">7</button><button type="button" class="talle falta" data-t="8" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">8</button><button type="button" class="talle" data-t="9" aria-pressed="false">9</button><button type="button" class="talle" data-t="10" aria-pressed="false">10</button></div><a class="guia-link" href="#talles">Guía de talles</a>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20malla%20Summer%20palmeras%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/malla_negra_palmeras.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
+<article class="prod" data-marca="summer-palmeras" id="malla_gris_palmeras" data-wa="Hola, quiero la malla Summer palmeras (Gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/malla_gris_palmeras.html">
+<div class="foto"><img src="img/malla_gris_palmeras.jpg" alt="Malla Summer palmeras, Gris, de frente" loading="lazy" width="900" height="1117"></div>
+<div class="info"><p class="tipo">Malla</p><h3>Summer palmeras</h3><p class="det">Gris</p>
+<p class="precio">$ 25.000</p>
+<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="6" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">6</button><button type="button" class="talle falta" data-t="7" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">7</button><button type="button" class="talle falta" data-t="8" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">8</button><button type="button" class="talle" data-t="9" aria-pressed="false">9</button><button type="button" class="talle" data-t="10" aria-pressed="false">10</button></div><a class="guia-link" href="#talles">Guía de talles</a>
+<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20malla%20Summer%20palmeras%20%28Gris%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/malla_gris_palmeras.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 </div></div></section>
 <section class="seccion" id="conjuntos"><div class="wrap">
 <div class="seccion-cab"><h2>Conjuntos</h2><span class="cuenta">1 modelo</span></div>
