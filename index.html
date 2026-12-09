@@ -82,6 +82,19 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .marca[aria-pressed=true] .marca-nom{text-decoration:underline;text-underline-offset:3px}
 .marca:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
 
+
+/* Barra de filtros: tres desplegables nativos (en el celular abren la rueda del sistema). */
+.filtros{padding:18px 0 4px}
+.filtros-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.filtros label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.filtros label span{font:700 11px var(--texto);text-transform:uppercase;letter-spacing:.08em;color:var(--tenue)}
+.filtros select{appearance:none;-webkit-appearance:none;width:100%;height:46px;padding:0 30px 0 12px;border:1px solid var(--tinta);border-radius:0;
+  background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E") no-repeat right 12px center;
+  font:700 14px var(--texto);color:var(--tinta);text-overflow:ellipsis}
+.filtros select.activo{background-color:var(--tinta);color:var(--papel);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23f2f1ee'/%3E%3C/svg%3E")}
+#f-limpiar{grid-column:1/-1;justify-self:start;background:none;border:0;padding:6px 0;font:600 13px var(--texto);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:1024px){.filtros-fila{grid-template-columns:repeat(3,240px) auto}#f-limpiar{grid-column:auto;align-self:center}}
 /* Marcas como índice de texto: las fotos ya están en el catálogo, acá sólo se filtra. */
 .marcas .fila{gap:0 2px;margin-bottom:6px}
 .marca{flex:0 0 auto;flex-direction:row;align-items:baseline;gap:5px;padding:9px 12px;border:1px solid transparent}
@@ -260,25 +273,8 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 </a>
 </div></section>
 
-<section class="marcas" id="catalogo" aria-label="Filtrar por marca"><div class="wrap">
-<div class="marcas-cab"><h2>Marcas</h2><span>Tocá una para filtrar</span></div>
-<div class="fila">
-<button type="button" class="marca" data-marca="" aria-pressed="true"><span class="marca-img marca-todo"><span>Todo</span></span><span class="marca-nom">Todo</span><span class="marca-n">55</span></button>
-<button type="button" class="marca" data-marca="corteiz" aria-pressed="false"><span class="marca-img"><img src="img/corteiz_negra.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Corteiz</span><span class="marca-n">2</span></button>
-<button type="button" class="marca" data-marca="hellstar" aria-pressed="false"><span class="marca-img"><img src="img/hellstar_blanca.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Hellstar</span><span class="marca-n">3</span></button>
-<button type="button" class="marca" data-marca="emotions-never-die" aria-pressed="false"><span class="marca-img"><img src="img/emotions_never_die_negra.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Emotions Never Die</span><span class="marca-n">4</span></button>
-<button type="button" class="marca" data-marca="sp5der" aria-pressed="false"><span class="marca-img"><img src="img/sp5der_conjunto_negro_fucsia.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Sp5der</span><span class="marca-n">1</span></button>
-<button type="button" class="marca" data-marca="essentials" aria-pressed="false"><span class="marca-img"><img src="img/essentials_vivos_negra.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Essentials</span><span class="marca-n">5</span></button>
-<button type="button" class="marca" data-marca="jordan" aria-pressed="false"><span class="marca-img"><img src="img/jordan_flight_roja.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Jordan</span><span class="marca-n">6</span></button>
-<button type="button" class="marca" data-marca="calvin-klein" aria-pressed="false"><span class="marca-img"><img src="img/ck_est1968_blanca.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Calvin Klein</span><span class="marca-n">2</span></button>
-<button type="button" class="marca" data-marca="amiri" aria-pressed="false"><span class="marca-img"><img src="img/amiri_short_negro_strass.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Amiri</span><span class="marca-n">4</span></button>
-<button type="button" class="marca" data-marca="syna-world" aria-pressed="false"><span class="marca-img"><img src="img/syna_short_negro.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Syna World</span><span class="marca-n">1</span></button>
-<button type="button" class="marca" data-marca="valley-dreams" aria-pressed="false"><span class="marca-img"><img src="img/valley_dreams_jean_celeste.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Valley Dreams</span><span class="marca-n">2</span></button>
-<button type="button" class="marca" data-marca="dsquared2" aria-pressed="false"><span class="marca-img"><img src="img/dsquared2_jean_celeste.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Dsquared2</span><span class="marca-n">1</span></button>
-<button type="button" class="marca" data-marca="purple-brand" aria-pressed="false"><span class="marca-img"><img src="img/purple_brand_jean_celeste.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Purple Brand</span><span class="marca-n">1</span></button>
-<button type="button" class="marca" data-marca="adidas-03" aria-pressed="false"><span class="marca-img"><img src="img/adidas_03_short_negro.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Adidas 03</span><span class="marca-n">2</span></button>
-<button type="button" class="marca" data-marca="adidas-neon" aria-pressed="false"><span class="marca-img"><img src="img/adidas_neon_negra_cian.jpg" alt="" loading="lazy" width="900" height="1117"></span><span class="marca-nom">Adidas Neón</span><span class="marca-n">7</span></button>
-</div>
+<section class="filtros" id="catalogo" aria-label="Filtrar el catálogo"><div class="wrap">
+<div class="filtros-fila"><label><span>Prenda</span><select id="f-prenda"><option value="">Todas</option><option value="remeras">Remeras</option><option value="shorts">Shorts</option><option value="verano">Verano</option><option value="conjuntos">Conjuntos</option><option value="encargo">Por encargo</option></select></label><label><span>Marca</span><select id="f-marca"><option value="">Todas</option><option value="corteiz">Corteiz (2)</option><option value="hellstar">Hellstar (3)</option><option value="emotions-never-die">Emotions Never Die (4)</option><option value="sp5der">Sp5der (1)</option><option value="essentials">Essentials (5)</option><option value="jordan">Jordan (6)</option><option value="calvin-klein">Calvin Klein (2)</option><option value="amiri">Amiri (4)</option><option value="syna-world">Syna World (1)</option><option value="valley-dreams">Valley Dreams (2)</option><option value="dsquared2">Dsquared2 (1)</option><option value="purple-brand">Purple Brand (1)</option><option value="adidas-03">Adidas 03 (2)</option><option value="adidas-neon">Adidas Neón (7)</option></select></label><label><span>Talle</span><select id="f-talle"><option value="">Todos</option><optgroup label="Talle común"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></optgroup><optgroup label="Talle especial"><option value="6">6</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></optgroup></select></label><button type="button" id="f-limpiar" hidden>Limpiar</button></div>
 </div></section>
 
 <a class="franja" href="#combos">Desde la 2.ª prenda, $ 5.000 menos cada una · <b>Ver combos</b></a>
@@ -287,121 +283,121 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <section class="seccion" id="remeras"><div class="wrap">
 <div class="seccion-cab"><h2>Remeras</h2><span class="cuenta">20 modelos</span></div>
 <div class="grilla">
-<article class="prod" data-marca="corteiz" id="corteiz_negra" data-wa="Hola, quiero la remera Corteiz (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/corteiz_negra.html">
+<article class="prod" data-marca="corteiz" data-talles=" XL " id="corteiz_negra" data-wa="Hola, quiero la remera Corteiz (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/corteiz_negra.html">
 <div class="foto doble"><img class="frente" src="img/corteiz_negra.jpg" alt="Remera Corteiz, Negra, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/corteiz_negra_espalda.jpg" alt="Remera Corteiz, Negra, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Corteiz</h3><p class="det">Negra</p>
 <p class="precio">$ 40.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Corteiz%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/corteiz_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="hellstar" id="hellstar_blanca" data-wa="Hola, quiero la remera Hellstar (Blanca)" data-suf="https://juanlanglois.github.io/jiyuu/p/hellstar_blanca.html">
+<article class="prod" data-marca="hellstar" data-talles=" XXL " id="hellstar_blanca" data-wa="Hola, quiero la remera Hellstar (Blanca)" data-suf="https://juanlanglois.github.io/jiyuu/p/hellstar_blanca.html">
 <div class="foto doble"><img class="frente" src="img/hellstar_blanca.jpg" alt="Remera Hellstar, Blanca, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/hellstar_blanca_espalda.jpg" alt="Remera Hellstar, Blanca, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Hellstar</h3><p class="det">Blanca</p>
 <p class="precio">$ 40.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Hellstar%20%28Blanca%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/hellstar_blanca.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="emotions-never-die" id="emotions_never_die_negra" data-wa="Hola, quiero la remera Emotions Never Die (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotions_never_die_negra.html">
+<article class="prod" data-marca="emotions-never-die" data-talles=" M " id="emotions_never_die_negra" data-wa="Hola, quiero la remera Emotions Never Die (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotions_never_die_negra.html">
 <div class="foto doble"><img class="frente" src="img/emotions_never_die_negra.jpg" alt="Remera Emotions Never Die, Negra, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/emotions_never_die_negra_espalda.jpg" alt="Remera Emotions Never Die, Negra, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Emotions Never Die</h3><p class="det">Negra</p>
 <p class="precio">$ 40.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotions%20Never%20Die%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/emotions_never_die_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="emotions-never-die" id="emotions_never_die_blanca" data-wa="Hola, quiero la remera Emotions Never Die (Blanca)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotions_never_die_blanca.html">
+<article class="prod" data-marca="emotions-never-die" data-talles=" L " id="emotions_never_die_blanca" data-wa="Hola, quiero la remera Emotions Never Die (Blanca)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotions_never_die_blanca.html">
 <div class="foto doble"><img class="frente" src="img/emotions_never_die_blanca.jpg" alt="Remera Emotions Never Die, Blanca, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/emotions_never_die_blanca_espalda.jpg" alt="Remera Emotions Never Die, Blanca, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Emotions Never Die</h3><p class="det">Blanca</p>
 <p class="precio">$ 40.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotions%20Never%20Die%20%28Blanca%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/emotions_never_die_blanca.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="emotions-never-die" id="emotion_angelito_negra" data-wa="Hola, quiero la remera Emotion angelito (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotion_angelito_negra.html">
+<article class="prod" data-marca="emotions-never-die" data-talles=" S M " id="emotion_angelito_negra" data-wa="Hola, quiero la remera Emotion angelito (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotion_angelito_negra.html">
 <div class="foto doble"><img class="frente" src="img/emotion_angelito_negra.jpg" alt="Remera Emotion angelito, Negra, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/emotion_angelito_negra_espalda.jpg" alt="Remera Emotion angelito, Negra, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Emotion angelito</h3><p class="det">Negra</p>
 <p class="precio">$ 40.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotion%20angelito%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/emotion_angelito_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="jordan" id="jordan_flight_roja" data-wa="Hola, quiero la remera Jordan Flight (Roja / jumpman negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_flight_roja.html">
+<article class="prod" data-marca="jordan" data-talles=" XL " id="jordan_flight_roja" data-wa="Hola, quiero la remera Jordan Flight (Roja / jumpman negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_flight_roja.html">
 <div class="foto"><img src="img/jordan_flight_roja.jpg" alt="Remera Jordan Flight, Roja / jumpman negro, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Jordan Flight</h3><p class="det">Roja / jumpman negro</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Jordan%20Flight%20%28Roja%20/%20jumpman%20negro%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jordan_flight_roja.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="jordan" id="jordan_air_blanca" data-wa="Hola, quiero la remera Jordan Air (Blanca / jumpman rojo)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_air_blanca.html">
+<article class="prod" data-marca="jordan" data-talles=" L " id="jordan_air_blanca" data-wa="Hola, quiero la remera Jordan Air (Blanca / jumpman rojo)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_air_blanca.html">
 <div class="foto"><img src="img/jordan_air_blanca.jpg" alt="Remera Jordan Air, Blanca / jumpman rojo, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Jordan Air</h3><p class="det">Blanca / jumpman rojo</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Jordan%20Air%20%28Blanca%20/%20jumpman%20rojo%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jordan_air_blanca.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="jordan" id="jordan_negra_letras_blancas" data-wa="Hola, quiero la remera Jordan (Negra / jumpman rojo, letras blancas)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_negra_letras_blancas.html">
+<article class="prod" data-marca="jordan" data-talles=" XL " id="jordan_negra_letras_blancas" data-wa="Hola, quiero la remera Jordan (Negra / jumpman rojo, letras blancas)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_negra_letras_blancas.html">
 <div class="foto"><img src="img/jordan_negra_letras_blancas.jpg" alt="Remera Jordan, Negra / jumpman rojo, letras blancas, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Jordan</h3><p class="det">Negra / jumpman rojo, letras blancas</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Jordan%20%28Negra%20/%20jumpman%20rojo%2C%20letras%20blancas%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jordan_negra_letras_blancas.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="jordan" id="nike_roja_jordan_cursiva" data-wa="Hola, quiero la remera Nike (Roja, «Jordan» en cursiva estampado)" data-suf="https://juanlanglois.github.io/jiyuu/p/nike_roja_jordan_cursiva.html">
+<article class="prod" data-marca="jordan" data-talles=" XL " id="nike_roja_jordan_cursiva" data-wa="Hola, quiero la remera Nike (Roja, «Jordan» en cursiva estampado)" data-suf="https://juanlanglois.github.io/jiyuu/p/nike_roja_jordan_cursiva.html">
 <div class="foto"><img src="img/nike_roja_jordan_cursiva.jpg" alt="Remera Nike, Roja, «Jordan» en cursiva estampado, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Nike</h3><p class="det">Roja, «Jordan» en cursiva estampado</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Nike%20%28Roja%2C%20%C2%ABJordan%C2%BB%20en%20cursiva%20estampado%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/nike_roja_jordan_cursiva.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="calvin-klein" id="ck_est1968_blanca" data-wa="Hola, quiero la remera Calvin Klein «Est. 1968» (Blanca / negro y gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/ck_est1968_blanca.html">
+<article class="prod" data-marca="calvin-klein" data-talles=" L " id="ck_est1968_blanca" data-wa="Hola, quiero la remera Calvin Klein «Est. 1968» (Blanca / negro y gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/ck_est1968_blanca.html">
 <div class="foto"><img src="img/ck_est1968_blanca.jpg" alt="Remera Calvin Klein «Est. 1968», Blanca / negro y gris, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Calvin Klein «Est. 1968»</h3><p class="det">Blanca / negro y gris</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Calvin%20Klein%20%C2%ABEst.%201968%C2%BB%20%28Blanca%20/%20negro%20y%20gris%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/ck_est1968_blanca.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="essentials" id="essentials_vivos_negra" data-wa="Hola, quiero la remera talle especial Essentials con vivos (Negra / vivos blancos)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_vivos_negra.html">
+<article class="prod" data-marca="essentials" data-talles=" 8 " id="essentials_vivos_negra" data-wa="Hola, quiero la remera talle especial Essentials con vivos (Negra / vivos blancos)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_vivos_negra.html">
 <div class="foto"><img src="img/essentials_vivos_negra.jpg" alt="Remera talle especial Essentials con vivos, Negra / vivos blancos, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera talle especial</p><h3>Essentials con vivos</h3><p class="det">Negra / vivos blancos</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="6" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">6</button><button type="button" class="talle falta" data-t="7" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">7</button><button type="button" class="talle" data-t="8" aria-pressed="false">8</button><button type="button" class="talle falta" data-t="9" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">9</button><button type="button" class="talle falta" data-t="10" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">10</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20talle%20especial%20Essentials%20con%20vivos%20%28Negra%20/%20vivos%20blancos%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_vivos_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="lisa" id="lisa_negra_especial" data-wa="Hola, quiero la remera talle especial Lisa (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/lisa_negra_especial.html">
+<article class="prod" data-marca="lisa" data-talles=" 6 8 " id="lisa_negra_especial" data-wa="Hola, quiero la remera talle especial Lisa (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/lisa_negra_especial.html">
 <div class="foto"><img src="img/lisa_negra_especial.jpg" alt="Remera talle especial Lisa, Negra, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera talle especial</p><h3>Lisa</h3><p class="det">Negra</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle" data-t="6" aria-pressed="false">6</button><button type="button" class="talle falta" data-t="7" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">7</button><button type="button" class="talle" data-t="8" aria-pressed="false">8</button><button type="button" class="talle falta" data-t="9" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">9</button><button type="button" class="talle falta" data-t="10" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">10</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20talle%20especial%20Lisa%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/lisa_negra_especial.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="calvin-klein" id="ck_jeans_blanca" data-wa="Hola, quiero la remera Calvin Klein Jeans (Blanca / negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/ck_jeans_blanca.html" data-agotado="1">
+<article class="prod" data-marca="calvin-klein" data-talles="  " id="ck_jeans_blanca" data-wa="Hola, quiero la remera Calvin Klein Jeans (Blanca / negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/ck_jeans_blanca.html" data-agotado="1">
 <div class="foto"><img src="img/ck_jeans_blanca.jpg" alt="Remera Calvin Klein Jeans, Blanca / negro, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Calvin Klein Jeans</h3><p class="det">Blanca / negro</p>
 <p class="precio">$ 25.000</p><p class="precio consultar">Sin stock ahora · lo traemos a pedido</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Calvin%20Klein%20Jeans%20%28Blanca%20/%20negro%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/ck_jeans_blanca.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="adidas-neon" id="adidas_neon_negra_cian" data-wa="Hola, quiero la remera Adidas Neón (Negra / cian)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_negra_cian.html">
+<article class="prod" data-marca="adidas-neon" data-talles=" L " id="adidas_neon_negra_cian" data-wa="Hola, quiero la remera Adidas Neón (Negra / cian)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_negra_cian.html">
 <div class="foto"><img src="img/adidas_neon_negra_cian.jpg" alt="Remera oversize Adidas Neón, Negra / cian, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Negra / cian</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Adidas%20Ne%C3%B3n%20%28Negra%20/%20cian%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas_neon_negra_cian.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="adidas-neon" id="adidas_neon_blanca_fucsia" data-wa="Hola, quiero la remera Adidas Neón (Blanca / fucsia)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_blanca_fucsia.html">
+<article class="prod" data-marca="adidas-neon" data-talles=" S M XL " id="adidas_neon_blanca_fucsia" data-wa="Hola, quiero la remera Adidas Neón (Blanca / fucsia)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_blanca_fucsia.html">
 <div class="foto"><img src="img/adidas_neon_blanca_fucsia.jpg" alt="Remera oversize Adidas Neón, Blanca / fucsia, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Blanca / fucsia</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Adidas%20Ne%C3%B3n%20%28Blanca%20/%20fucsia%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas_neon_blanca_fucsia.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="adidas-neon" id="adidas_neon_huevo_violeta" data-wa="Hola, quiero la remera Adidas Neón (Huevo / violeta)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_huevo_violeta.html">
+<article class="prod" data-marca="adidas-neon" data-talles=" L " id="adidas_neon_huevo_violeta" data-wa="Hola, quiero la remera Adidas Neón (Huevo / violeta)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_huevo_violeta.html">
 <div class="foto"><img src="img/adidas_neon_huevo_violeta.jpg" alt="Remera oversize Adidas Neón, Huevo / violeta, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Huevo / violeta</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Adidas%20Ne%C3%B3n%20%28Huevo%20/%20violeta%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas_neon_huevo_violeta.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="adidas-neon" id="adidas_neon_negra_fucsia" data-wa="Hola, quiero la remera Adidas Neón (Negra / fucsia)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_negra_fucsia.html">
+<article class="prod" data-marca="adidas-neon" data-talles=" M L XL " id="adidas_neon_negra_fucsia" data-wa="Hola, quiero la remera Adidas Neón (Negra / fucsia)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_negra_fucsia.html">
 <div class="foto"><img src="img/adidas_neon_negra_fucsia.jpg" alt="Remera oversize Adidas Neón, Negra / fucsia, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Negra / fucsia</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Adidas%20Ne%C3%B3n%20%28Negra%20/%20fucsia%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas_neon_negra_fucsia.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="adidas-neon" id="adidas_neon_blanca_cian" data-wa="Hola, quiero la remera Adidas Neón (Blanca / cian)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_blanca_cian.html">
+<article class="prod" data-marca="adidas-neon" data-talles=" XL " id="adidas_neon_blanca_cian" data-wa="Hola, quiero la remera Adidas Neón (Blanca / cian)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_blanca_cian.html">
 <div class="foto"><img src="img/adidas_neon_blanca_cian.jpg" alt="Remera oversize Adidas Neón, Blanca / cian, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Blanca / cian</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Adidas%20Ne%C3%B3n%20%28Blanca%20/%20cian%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas_neon_blanca_cian.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod sin-foto" data-marca="adidas-neon" id="adidas-neon-gris" data-wa="Hola, quiero la remera Adidas Neón (Gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas-neon-gris.html">
+<article class="prod sin-foto" data-marca="adidas-neon" data-talles=" S " id="adidas-neon-gris" data-wa="Hola, quiero la remera Adidas Neón (Gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas-neon-gris.html">
 <div class="foto"><div class="placa" aria-hidden="true"><span class="placa-tipo">Remera oversize</span><span class="placa-nom">Adidas Neón</span><span class="placa-det"><span class="muestras"><i style="background:#8c8c8c"></i></span>Gris</span></div></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Gris</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Adidas%20Ne%C3%B3n%20%28Gris%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas-neon-gris.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="adidas-neon" id="adidas_neon_verde_blanco" data-wa="Hola, quiero la remera Adidas Neón (Verde / blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_verde_blanco.html" data-agotado="1">
+<article class="prod" data-marca="adidas-neon" data-talles="  " id="adidas_neon_verde_blanco" data-wa="Hola, quiero la remera Adidas Neón (Verde / blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_neon_verde_blanco.html" data-agotado="1">
 <div class="foto"><img src="img/adidas_neon_verde_blanco.jpg" alt="Remera oversize Adidas Neón, Verde / blanco, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera oversize</p><h3>Adidas Neón</h3><p class="det">Verde / blanco</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Sin stock ahora · lo traemos a pedido</p>
@@ -411,73 +407,73 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <section class="seccion" id="shorts"><div class="wrap">
 <div class="seccion-cab"><h2>Shorts</h2><span class="cuenta">12 modelos</span></div>
 <div class="grilla">
-<article class="prod" data-marca="jordan" id="jordan_diamond_negro" data-wa="Hola, quiero el short de básquet Jordan Diamond (Negro / blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_diamond_negro.html">
+<article class="prod" data-marca="jordan" data-talles=" M " id="jordan_diamond_negro" data-wa="Hola, quiero el short de básquet Jordan Diamond (Negro / blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_diamond_negro.html">
 <div class="foto"><img src="img/jordan_diamond_negro.jpg" alt="Short de básquet Jordan Diamond, Negro / blanco, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de básquet</p><h3>Jordan Diamond</h3><p class="det">Negro / blanco</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20b%C3%A1squet%20Jordan%20Diamond%20%28Negro%20/%20blanco%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jordan_diamond_negro.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="jordan" id="jordan_diamond_blanco" data-wa="Hola, quiero el short de básquet Jordan Diamond (Blanco / negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_diamond_blanco.html">
+<article class="prod" data-marca="jordan" data-talles=" M XXL " id="jordan_diamond_blanco" data-wa="Hola, quiero el short de básquet Jordan Diamond (Blanco / negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/jordan_diamond_blanco.html">
 <div class="foto"><img src="img/jordan_diamond_blanco.jpg" alt="Short de básquet Jordan Diamond, Blanco / negro, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de básquet</p><h3>Jordan Diamond</h3><p class="det">Blanco / negro</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20b%C3%A1squet%20Jordan%20Diamond%20%28Blanco%20/%20negro%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jordan_diamond_blanco.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="corteiz" id="corteiz_short_negro" data-wa="Hola, quiero el short de algodón Corteiz (Negro, logo negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/corteiz_short_negro.html">
+<article class="prod" data-marca="corteiz" data-talles=" XL XXL " id="corteiz_short_negro" data-wa="Hola, quiero el short de algodón Corteiz (Negro, logo negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/corteiz_short_negro.html">
 <div class="foto"><img src="img/corteiz_short_negro.jpg" alt="Short de algodón Corteiz, Negro, logo negro, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Corteiz</h3><p class="det">Negro, logo negro</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Corteiz%20%28Negro%2C%20logo%20negro%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/corteiz_short_negro.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="essentials" id="essentials_short_tira_blanca" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira blanca)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_short_tira_blanca.html">
+<article class="prod" data-marca="essentials" data-talles=" L " id="essentials_short_tira_blanca" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira blanca)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_short_tira_blanca.html">
 <div class="foto"><img src="img/essentials_short_tira_blanca.jpg" alt="Short de algodón Essentials, Negro, tira blanca, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Essentials</h3><p class="det">Negro, tira blanca</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20blanca%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_tira_blanca.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="essentials" id="essentials_short_negro_tira_negra" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira negra, logo negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_short_negro_tira_negra.html">
+<article class="prod" data-marca="essentials" data-talles=" M L XL XXL " id="essentials_short_negro_tira_negra" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira negra, logo negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_short_negro_tira_negra.html">
 <div class="foto"><img src="img/essentials_short_negro_tira_negra.jpg" alt="Short de algodón Essentials, Negro, tira negra, logo negro, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Essentials</h3><p class="det">Negro, tira negra, logo negro</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20negra%2C%20logo%20negro%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_negro_tira_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="essentials" id="essentials_short_gris" data-wa="Hola, quiero el short de algodón Essentials (Gris, logo negro, cordón blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_short_gris.html">
+<article class="prod" data-marca="essentials" data-talles=" XL " id="essentials_short_gris" data-wa="Hola, quiero el short de algodón Essentials (Gris, logo negro, cordón blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_short_gris.html">
 <div class="foto"><img src="img/essentials_short_gris.jpg" alt="Short de algodón Essentials, Gris, logo negro, cordón blanco, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Essentials</h3><p class="det">Gris, logo negro, cordón blanco</p>
 <p class="precio">$ 35.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Gris%2C%20logo%20negro%2C%20cord%C3%B3n%20blanco%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_gris.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="emotions-never-die" id="emotion_short_strass_negro" data-wa="Hola, quiero el short de algodón Emotions Never Die (Negro, letras con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotion_short_strass_negro.html">
+<article class="prod" data-marca="emotions-never-die" data-talles="  " id="emotion_short_strass_negro" data-wa="Hola, quiero el short de algodón Emotions Never Die (Negro, letras con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/emotion_short_strass_negro.html">
 <div class="foto"><img src="img/emotion_short_strass_negro.jpg" alt="Short de algodón Emotions Never Die, Negro, letras con strass, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Emotions Never Die</h3><p class="det">Negro, letras con strass</p>
 <p class="precio consultar">Consultá precio y talle</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Emotions%20Never%20Die%20%28Negro%2C%20letras%20con%20strass%29%0A%C2%BFQu%C3%A9%20precio%20y%20talles%20ten%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/emotion_short_strass_negro.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="adidas-03" id="adidas_03_short_negro" data-wa="Hola, quiero el short de básquet Adidas 03 (Negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_03_short_negro.html">
+<article class="prod" data-marca="adidas-03" data-talles="  " id="adidas_03_short_negro" data-wa="Hola, quiero el short de básquet Adidas 03 (Negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_03_short_negro.html">
 <div class="foto"><img src="img/adidas_03_short_negro.jpg" alt="Short de básquet Adidas 03, Negro, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de básquet</p><h3>Adidas 03</h3><p class="det">Negro</p>
 <p class="precio">$ 25.000</p><p class="precio consultar">Consultá el talle</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20b%C3%A1squet%20Adidas%2003%20%28Negro%29%0A%C2%BFQu%C3%A9%20talles%20ten%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas_03_short_negro.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="adidas-03" id="adidas_03_short_blanco" data-wa="Hola, quiero el short de básquet Adidas 03 (Blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_03_short_blanco.html">
+<article class="prod" data-marca="adidas-03" data-talles="  " id="adidas_03_short_blanco" data-wa="Hola, quiero el short de básquet Adidas 03 (Blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/adidas_03_short_blanco.html">
 <div class="foto"><img src="img/adidas_03_short_blanco.jpg" alt="Short de básquet Adidas 03, Blanco, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de básquet</p><h3>Adidas 03</h3><p class="det">Blanco</p>
 <p class="precio">$ 25.000</p><p class="precio consultar">Consultá el talle</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20b%C3%A1squet%20Adidas%2003%20%28Blanco%29%0A%C2%BFQu%C3%A9%20talles%20ten%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/adidas_03_short_blanco.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="essentials" id="essentials_short_logo_blanco" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira negra, logo blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_short_logo_blanco.html" data-agotado="1">
+<article class="prod" data-marca="essentials" data-talles="  " id="essentials_short_logo_blanco" data-wa="Hola, quiero el short de algodón Essentials (Negro, tira negra, logo blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/essentials_short_logo_blanco.html" data-agotado="1">
 <div class="foto"><img src="img/essentials_short_logo_blanco.jpg" alt="Short de algodón Essentials, Negro, tira negra, logo blanco, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Essentials</h3><p class="det">Negro, tira negra, logo blanco</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Sin stock ahora · lo traemos a pedido</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20negra%2C%20logo%20blanco%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_logo_blanco.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="syna-world" id="syna_short_negro" data-wa="Hola, quiero el short de algodón Syna World (Negro, logo grafiti blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/syna_short_negro.html" data-agotado="1">
+<article class="prod" data-marca="syna-world" data-talles="  " id="syna_short_negro" data-wa="Hola, quiero el short de algodón Syna World (Negro, logo grafiti blanco)" data-suf="https://juanlanglois.github.io/jiyuu/p/syna_short_negro.html" data-agotado="1">
 <div class="foto"><img src="img/syna_short_negro.jpg" alt="Short de algodón Syna World, Negro, logo grafiti blanco, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Syna World</h3><p class="det">Negro, logo grafiti blanco</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Sin stock ahora · lo traemos a pedido</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Syna%20World%20%28Negro%2C%20logo%20grafiti%20blanco%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/syna_short_negro.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="amiri" id="amiri_short_negro_strass" data-wa="Hola, quiero el short de algodón Amiri (Negro con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/amiri_short_negro_strass.html" data-agotado="1">
+<article class="prod" data-marca="amiri" data-talles="  " id="amiri_short_negro_strass" data-wa="Hola, quiero el short de algodón Amiri (Negro con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/amiri_short_negro_strass.html" data-agotado="1">
 <div class="foto"><img src="img/amiri_short_negro_strass.jpg" alt="Short de algodón Amiri, Negro con strass, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de algodón</p><h3>Amiri</h3><p class="det">Negro con strass</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Sin stock ahora · lo traemos a pedido</p>
@@ -488,13 +484,13 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <div class="seccion-cab"><h2>Verano</h2><span class="cuenta">2 modelos</span></div>
 <p class="seccion-nota">Mallas en talle común, del S al XL, y en talle especial, del 6 al 10.</p>
 <div class="grilla">
-<article class="prod" data-marca="summer-palmeras" id="malla_negra_palmeras" data-wa="Hola, quiero la malla Summer palmeras (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/malla_negra_palmeras.html">
+<article class="prod" data-marca="summer-palmeras" data-talles=" 9 10 " id="malla_negra_palmeras" data-wa="Hola, quiero la malla Summer palmeras (Negra)" data-suf="https://juanlanglois.github.io/jiyuu/p/malla_negra_palmeras.html">
 <div class="foto"><img src="img/malla_negra_palmeras.jpg" alt="Malla Summer palmeras, Negra, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Malla</p><h3>Summer palmeras</h3><p class="det">Negra</p>
 <p class="precio">$ 25.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="6" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">6</button><button type="button" class="talle falta" data-t="7" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">7</button><button type="button" class="talle falta" data-t="8" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">8</button><button type="button" class="talle" data-t="9" aria-pressed="false">9</button><button type="button" class="talle" data-t="10" aria-pressed="false">10</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20malla%20Summer%20palmeras%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/malla_negra_palmeras.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="summer-palmeras" id="malla_gris_palmeras" data-wa="Hola, quiero la malla Summer palmeras (Gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/malla_gris_palmeras.html">
+<article class="prod" data-marca="summer-palmeras" data-talles=" 9 10 " id="malla_gris_palmeras" data-wa="Hola, quiero la malla Summer palmeras (Gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/malla_gris_palmeras.html">
 <div class="foto"><img src="img/malla_gris_palmeras.jpg" alt="Malla Summer palmeras, Gris, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Malla</p><h3>Summer palmeras</h3><p class="det">Gris</p>
 <p class="precio">$ 25.000</p>
@@ -504,7 +500,7 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <section class="seccion" id="conjuntos"><div class="wrap">
 <div class="seccion-cab"><h2>Conjuntos</h2><span class="cuenta">1 modelo</span></div>
 <div class="grilla">
-<article class="prod" data-marca="sp5der" id="sp5der_conjunto_negro_fucsia" data-wa="Hola, quiero el conjunto remera + short Sp5der (Negro, telaraña fucsia y letras blancas con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/sp5der_conjunto_negro_fucsia.html" data-agotado="1">
+<article class="prod" data-marca="sp5der" data-talles="  " id="sp5der_conjunto_negro_fucsia" data-wa="Hola, quiero el conjunto remera + short Sp5der (Negro, telaraña fucsia y letras blancas con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/sp5der_conjunto_negro_fucsia.html" data-agotado="1">
 <div class="foto"><img src="img/sp5der_conjunto_negro_fucsia.jpg" alt="Conjunto remera + short Sp5der, Negro, telaraña fucsia y letras blancas con strass, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Conjunto remera + short</p><h3>Sp5der</h3><p class="det">Negro, telaraña fucsia y letras blancas con strass</p>
 <p class="precio">$ 70.000</p><p class="precio consultar">Sin stock ahora · lo traemos a pedido</p>
@@ -514,121 +510,121 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <section class="seccion" id="encargo"><div class="wrap">
 <div class="seccion-cab"><h2>Por encargo</h2><span class="cuenta">20 modelos</span></div>
 <div class="grilla">
-<article class="prod" data-marca="hellstar" id="hellstar_jean_azul" data-wa="Hola, quiero el short de jean Hellstar (Azul, letras blancas con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/hellstar_jean_azul.html">
+<article class="prod" data-marca="hellstar" data-talles="  " id="hellstar_jean_azul" data-wa="Hola, quiero el short de jean Hellstar (Azul, letras blancas con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/hellstar_jean_azul.html">
 <div class="foto"><img src="img/hellstar_jean_azul.jpg" alt="Short de jean Hellstar, Azul, letras blancas con strass, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Hellstar</h3><p class="det">Azul, letras blancas con strass</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Hellstar%20%28Azul%2C%20letras%20blancas%20con%20strass%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/hellstar_jean_azul.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="hellstar" id="hellstar_jean_negro" data-wa="Hola, quiero el short de jean Hellstar (Negro gastado, letras blancas con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/hellstar_jean_negro.html">
+<article class="prod" data-marca="hellstar" data-talles="  " id="hellstar_jean_negro" data-wa="Hola, quiero el short de jean Hellstar (Negro gastado, letras blancas con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/hellstar_jean_negro.html">
 <div class="foto"><img src="img/hellstar_jean_negro.jpg" alt="Short de jean Hellstar, Negro gastado, letras blancas con strass, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Hellstar</h3><p class="det">Negro gastado, letras blancas con strass</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Hellstar%20%28Negro%20gastado%2C%20letras%20blancas%20con%20strass%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/hellstar_jean_negro.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="amiri" id="amiri_jean_negro_strass" data-wa="Hola, quiero el short de jean Amiri (Negro, cruces y letras con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/amiri_jean_negro_strass.html">
+<article class="prod" data-marca="amiri" data-talles="  " id="amiri_jean_negro_strass" data-wa="Hola, quiero el short de jean Amiri (Negro, cruces y letras con strass)" data-suf="https://juanlanglois.github.io/jiyuu/p/amiri_jean_negro_strass.html">
 <div class="foto"><img src="img/amiri_jean_negro_strass.jpg" alt="Short de jean Amiri, Negro, cruces y letras con strass, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Amiri</h3><p class="det">Negro, cruces y letras con strass</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Amiri%20%28Negro%2C%20cruces%20y%20letras%20con%20strass%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/amiri_jean_negro_strass.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="amiri" id="amiri_jean_negro_cruces" data-wa="Hola, quiero el short de jean Amiri (Negro, cruces y letras blancas)" data-suf="https://juanlanglois.github.io/jiyuu/p/amiri_jean_negro_cruces.html">
+<article class="prod" data-marca="amiri" data-talles="  " id="amiri_jean_negro_cruces" data-wa="Hola, quiero el short de jean Amiri (Negro, cruces y letras blancas)" data-suf="https://juanlanglois.github.io/jiyuu/p/amiri_jean_negro_cruces.html">
 <div class="foto"><img src="img/amiri_jean_negro_cruces.jpg" alt="Short de jean Amiri, Negro, cruces y letras blancas, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Amiri</h3><p class="det">Negro, cruces y letras blancas</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Amiri%20%28Negro%2C%20cruces%20y%20letras%20blancas%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/amiri_jean_negro_cruces.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="amiri" id="amiri_jean_gris" data-wa="Hola, quiero el short de jean Amiri (Gris, letras negras y salpicado)" data-suf="https://juanlanglois.github.io/jiyuu/p/amiri_jean_gris.html">
+<article class="prod" data-marca="amiri" data-talles="  " id="amiri_jean_gris" data-wa="Hola, quiero el short de jean Amiri (Gris, letras negras y salpicado)" data-suf="https://juanlanglois.github.io/jiyuu/p/amiri_jean_gris.html">
 <div class="foto"><img src="img/amiri_jean_gris.jpg" alt="Short de jean Amiri, Gris, letras negras y salpicado, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Amiri</h3><p class="det">Gris, letras negras y salpicado</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Amiri%20%28Gris%2C%20letras%20negras%20y%20salpicado%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/amiri_jean_gris.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="valley-dreams" id="valley_dreams_jean_celeste" data-wa="Hola, quiero el short de jean Valley Dreams (Celeste, letras negras)" data-suf="https://juanlanglois.github.io/jiyuu/p/valley_dreams_jean_celeste.html">
+<article class="prod" data-marca="valley-dreams" data-talles="  " id="valley_dreams_jean_celeste" data-wa="Hola, quiero el short de jean Valley Dreams (Celeste, letras negras)" data-suf="https://juanlanglois.github.io/jiyuu/p/valley_dreams_jean_celeste.html">
 <div class="foto"><img src="img/valley_dreams_jean_celeste.jpg" alt="Short de jean Valley Dreams, Celeste, letras negras, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Valley Dreams</h3><p class="det">Celeste, letras negras</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Valley%20Dreams%20%28Celeste%2C%20letras%20negras%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/valley_dreams_jean_celeste.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="valley-dreams" id="valley_dreams_jean_negro" data-wa="Hola, quiero el short de jean Valley Dreams (Negro, letras blancas)" data-suf="https://juanlanglois.github.io/jiyuu/p/valley_dreams_jean_negro.html">
+<article class="prod" data-marca="valley-dreams" data-talles="  " id="valley_dreams_jean_negro" data-wa="Hola, quiero el short de jean Valley Dreams (Negro, letras blancas)" data-suf="https://juanlanglois.github.io/jiyuu/p/valley_dreams_jean_negro.html">
 <div class="foto"><img src="img/valley_dreams_jean_negro.jpg" alt="Short de jean Valley Dreams, Negro, letras blancas, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Valley Dreams</h3><p class="det">Negro, letras blancas</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Valley%20Dreams%20%28Negro%2C%20letras%20blancas%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/valley_dreams_jean_negro.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="dsquared2" id="dsquared2_jean_celeste" data-wa="Hola, quiero el short de jean Dsquared2 (Celeste lavado, letras góticas negras)" data-suf="https://juanlanglois.github.io/jiyuu/p/dsquared2_jean_celeste.html">
+<article class="prod" data-marca="dsquared2" data-talles="  " id="dsquared2_jean_celeste" data-wa="Hola, quiero el short de jean Dsquared2 (Celeste lavado, letras góticas negras)" data-suf="https://juanlanglois.github.io/jiyuu/p/dsquared2_jean_celeste.html">
 <div class="foto"><img src="img/dsquared2_jean_celeste.jpg" alt="Short de jean Dsquared2, Celeste lavado, letras góticas negras, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Dsquared2</h3><p class="det">Celeste lavado, letras góticas negras</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Dsquared2%20%28Celeste%20lavado%2C%20letras%20g%C3%B3ticas%20negras%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/dsquared2_jean_celeste.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="purple-brand" id="purple_brand_jean_celeste" data-wa="Hola, quiero el short de jean Purple Brand (Celeste, roturas y cruz)" data-suf="https://juanlanglois.github.io/jiyuu/p/purple_brand_jean_celeste.html">
+<article class="prod" data-marca="purple-brand" data-talles="  " id="purple_brand_jean_celeste" data-wa="Hola, quiero el short de jean Purple Brand (Celeste, roturas y cruz)" data-suf="https://juanlanglois.github.io/jiyuu/p/purple_brand_jean_celeste.html">
 <div class="foto"><img src="img/purple_brand_jean_celeste.jpg" alt="Short de jean Purple Brand, Celeste, roturas y cruz, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Purple Brand</h3><p class="det">Celeste, roturas y cruz</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Purple%20Brand%20%28Celeste%2C%20roturas%20y%20cruz%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/purple_brand_jean_celeste.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="cruz-y-tribal" id="jean_negro_cruz_tribal" data-wa="Hola, quiero el short de jean Cruz y tribal (Negro, dibujo gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_negro_cruz_tribal.html">
+<article class="prod" data-marca="cruz-y-tribal" data-talles="  " id="jean_negro_cruz_tribal" data-wa="Hola, quiero el short de jean Cruz y tribal (Negro, dibujo gris)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_negro_cruz_tribal.html">
 <div class="foto"><img src="img/jean_negro_cruz_tribal.jpg" alt="Short de jean Cruz y tribal, Negro, dibujo gris, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Cruz y tribal</h3><p class="det">Negro, dibujo gris</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Cruz%20y%20tribal%20%28Negro%2C%20dibujo%20gris%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jean_negro_cruz_tribal.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="cruz-y-tribal" id="jean_celeste_cruz_tribal" data-wa="Hola, quiero el short de jean Cruz y tribal (Celeste, dibujo negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_celeste_cruz_tribal.html">
+<article class="prod" data-marca="cruz-y-tribal" data-talles="  " id="jean_celeste_cruz_tribal" data-wa="Hola, quiero el short de jean Cruz y tribal (Celeste, dibujo negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_celeste_cruz_tribal.html">
 <div class="foto"><img src="img/jean_celeste_cruz_tribal.jpg" alt="Short de jean Cruz y tribal, Celeste, dibujo negro, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Cruz y tribal</h3><p class="det">Celeste, dibujo negro</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Cruz%20y%20tribal%20%28Celeste%2C%20dibujo%20negro%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jean_celeste_cruz_tribal.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="cruces-con-strass" id="jean_negro_cruces_strass" data-wa="Hola, quiero el short de jean Cruces con strass (Negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_negro_cruces_strass.html">
+<article class="prod" data-marca="cruces-con-strass" data-talles="  " id="jean_negro_cruces_strass" data-wa="Hola, quiero el short de jean Cruces con strass (Negro)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_negro_cruces_strass.html">
 <div class="foto"><img src="img/jean_negro_cruces_strass.jpg" alt="Short de jean Cruces con strass, Negro, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Cruces con strass</h3><p class="det">Negro</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Cruces%20con%20strass%20%28Negro%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jean_negro_cruces_strass.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="roturas" id="jean_rotos_gris" data-wa="Hola, quiero el short de jean Roturas (Gris, talles grandes)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_rotos_gris.html">
+<article class="prod" data-marca="roturas" data-talles="  " id="jean_rotos_gris" data-wa="Hola, quiero el short de jean Roturas (Gris, talles grandes)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_rotos_gris.html">
 <div class="foto"><img src="img/jean_rotos_gris.jpg" alt="Short de jean Roturas, Gris, talles grandes, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Roturas</h3><p class="det">Gris, talles grandes</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Roturas%20%28Gris%2C%20talles%20grandes%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jean_rotos_gris.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="roturas" id="jean_rotos_celeste" data-wa="Hola, quiero el short de jean Roturas (Celeste, talles grandes)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_rotos_celeste.html">
+<article class="prod" data-marca="roturas" data-talles="  " id="jean_rotos_celeste" data-wa="Hola, quiero el short de jean Roturas (Celeste, talles grandes)" data-suf="https://juanlanglois.github.io/jiyuu/p/jean_rotos_celeste.html">
 <div class="foto"><img src="img/jean_rotos_celeste.jpg" alt="Short de jean Roturas, Celeste, talles grandes, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Short de jean</p><h3>Roturas</h3><p class="det">Celeste, talles grandes</p>
 <p class="precio">$ 35.000</p><p class="precio consultar">Por encargo · talles hasta el 56</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20jean%20Roturas%20%28Celeste%2C%20talles%20grandes%29%0A%C2%BFEn%20qu%C3%A9%20talle%20lo%20tra%C3%A9s%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/jean_rotos_celeste.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="mixed-emotion" id="mixed_emotion_alien_negra" data-wa="Hola, quiero encargar la remera Mixed Emotion (Negra, alien vaquero, strass rojo y dorado)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_alien_negra.html">
+<article class="prod" data-marca="mixed-emotion" data-talles="  " id="mixed_emotion_alien_negra" data-wa="Hola, quiero encargar la remera Mixed Emotion (Negra, alien vaquero, strass rojo y dorado)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_alien_negra.html">
 <div class="foto doble"><img class="frente" src="img/mixed_emotion_alien_negra.jpg" alt="Remera Mixed Emotion, Negra, alien vaquero, strass rojo y dorado, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/mixed_emotion_alien_negra_espalda.jpg" alt="Remera Mixed Emotion, Negra, alien vaquero, strass rojo y dorado, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Mixed Emotion</h3><p class="det">Negra, alien vaquero, strass rojo y dorado</p>
 <p class="precio consultar">Por encargo · consultá precio y talle</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20encargar%20la%20remera%20Mixed%20Emotion%20%28Negra%2C%20alien%20vaquero%2C%20strass%20rojo%20y%20dorado%29%0A%C2%BFQu%C3%A9%20precio%20y%20talles%20hay%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/mixed_emotion_alien_negra.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="mixed-emotion" id="mixed_emotion_alien_blanca" data-wa="Hola, quiero encargar la remera Mixed Emotion (Blanca, alien vaquero, strass rosa y plateado)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_alien_blanca.html">
+<article class="prod" data-marca="mixed-emotion" data-talles="  " id="mixed_emotion_alien_blanca" data-wa="Hola, quiero encargar la remera Mixed Emotion (Blanca, alien vaquero, strass rosa y plateado)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_alien_blanca.html">
 <div class="foto doble"><img class="frente" src="img/mixed_emotion_alien_blanca.jpg" alt="Remera Mixed Emotion, Blanca, alien vaquero, strass rosa y plateado, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/mixed_emotion_alien_blanca_espalda.jpg" alt="Remera Mixed Emotion, Blanca, alien vaquero, strass rosa y plateado, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Mixed Emotion</h3><p class="det">Blanca, alien vaquero, strass rosa y plateado</p>
 <p class="precio consultar">Por encargo · consultá precio y talle</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20encargar%20la%20remera%20Mixed%20Emotion%20%28Blanca%2C%20alien%20vaquero%2C%20strass%20rosa%20y%20plateado%29%0A%C2%BFQu%C3%A9%20precio%20y%20talles%20hay%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/mixed_emotion_alien_blanca.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="mixed-emotion" id="mixed_emotion_jetski_negra" data-wa="Hola, quiero encargar la remera Mixed Emotion (Negra, ángel en moto de agua, strass celeste)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_jetski_negra.html">
+<article class="prod" data-marca="mixed-emotion" data-talles="  " id="mixed_emotion_jetski_negra" data-wa="Hola, quiero encargar la remera Mixed Emotion (Negra, ángel en moto de agua, strass celeste)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_jetski_negra.html">
 <div class="foto"><img src="img/mixed_emotion_jetski_negra.jpg" alt="Remera Mixed Emotion, Negra, ángel en moto de agua, strass celeste, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Mixed Emotion</h3><p class="det">Negra, ángel en moto de agua, strass celeste</p>
 <p class="precio consultar">Por encargo · consultá precio y talle</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20encargar%20la%20remera%20Mixed%20Emotion%20%28Negra%2C%20%C3%A1ngel%20en%20moto%20de%20agua%2C%20strass%20celeste%29%0A%C2%BFQu%C3%A9%20precio%20y%20talles%20hay%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/mixed_emotion_jetski_negra.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="mixed-emotion" id="mixed_emotion_jetski_blanca" data-wa="Hola, quiero encargar la remera Mixed Emotion (Blanca, ángel en moto de agua, strass celeste)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_jetski_blanca.html">
+<article class="prod" data-marca="mixed-emotion" data-talles="  " id="mixed_emotion_jetski_blanca" data-wa="Hola, quiero encargar la remera Mixed Emotion (Blanca, ángel en moto de agua, strass celeste)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_jetski_blanca.html">
 <div class="foto doble"><img class="frente" src="img/mixed_emotion_jetski_blanca.jpg" alt="Remera Mixed Emotion, Blanca, ángel en moto de agua, strass celeste, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/mixed_emotion_jetski_blanca_espalda.jpg" alt="Remera Mixed Emotion, Blanca, ángel en moto de agua, strass celeste, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Mixed Emotion</h3><p class="det">Blanca, ángel en moto de agua, strass celeste</p>
 <p class="precio consultar">Por encargo · consultá precio y talle</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20encargar%20la%20remera%20Mixed%20Emotion%20%28Blanca%2C%20%C3%A1ngel%20en%20moto%20de%20agua%2C%20strass%20celeste%29%0A%C2%BFQu%C3%A9%20precio%20y%20talles%20hay%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/mixed_emotion_jetski_blanca.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="mixed-emotion" id="mixed_emotion_cupido_negra" data-wa="Hola, quiero encargar la remera Mixed Emotion (Negra, cupido con arco)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_cupido_negra.html">
+<article class="prod" data-marca="mixed-emotion" data-talles="  " id="mixed_emotion_cupido_negra" data-wa="Hola, quiero encargar la remera Mixed Emotion (Negra, cupido con arco)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_cupido_negra.html">
 <div class="foto doble"><img class="frente" src="img/mixed_emotion_cupido_negra.jpg" alt="Remera Mixed Emotion, Negra, cupido con arco, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/mixed_emotion_cupido_negra_espalda.jpg" alt="Remera Mixed Emotion, Negra, cupido con arco, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Mixed Emotion</h3><p class="det">Negra, cupido con arco</p>
 <p class="precio consultar">Por encargo · consultá precio y talle</p>
 <div class="talles" role="group" aria-label="Talles"></div>
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20encargar%20la%20remera%20Mixed%20Emotion%20%28Negra%2C%20cupido%20con%20arco%29%0A%C2%BFQu%C3%A9%20precio%20y%20talles%20hay%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/mixed_emotion_cupido_negra.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
-<article class="prod" data-marca="mixed-emotion" id="mixed_emotion_cupido_blanca" data-wa="Hola, quiero encargar la remera Mixed Emotion (Blanca, cupido con arco)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_cupido_blanca.html">
+<article class="prod" data-marca="mixed-emotion" data-talles="  " id="mixed_emotion_cupido_blanca" data-wa="Hola, quiero encargar la remera Mixed Emotion (Blanca, cupido con arco)" data-suf="https://juanlanglois.github.io/jiyuu/p/mixed_emotion_cupido_blanca.html">
 <div class="foto"><img src="img/mixed_emotion_cupido_blanca.jpg" alt="Remera Mixed Emotion, Blanca, cupido con arco, de frente" loading="lazy" width="900" height="1117"></div>
 <div class="info"><p class="tipo">Remera</p><h3>Mixed Emotion</h3><p class="det">Blanca, cupido con arco</p>
 <p class="precio consultar">Por encargo · consultá precio y talle</p>
@@ -754,27 +750,32 @@ document.querySelectorAll(".prod").forEach(function(p){
   });
 });
 // Marcas: filtran la grilla sin recargar, bajan a ella y dicen qué se está viendo.
-function filtrar(m,bajar){
-  var nombre="";
-  document.querySelectorAll(".marca").forEach(function(b){
-    var on=b.dataset.marca===m;b.setAttribute("aria-pressed",on);
-    if(on)nombre=b.querySelector(".marca-nom").textContent;
-  });
+var fP=document.getElementById("f-prenda"),fM=document.getElementById("f-marca"),fT=document.getElementById("f-talle"),fL=document.getElementById("f-limpiar");
+function filtrar(bajar){
+  var pr=fP.value,m=fM.value,ta=fT.value,partes=[];
+  [fP,fM,fT].forEach(function(s){s.classList.toggle("activo",!!s.value);if(s.value)partes.push(s.options[s.selectedIndex].text.replace(/ \(\d+\)$/,""))});
+  if(ta)partes[partes.length-1]="talle "+ta+" en stock";
   document.querySelectorAll(".seccion").forEach(function(s){
-    var n=0;
-    s.querySelectorAll(".prod").forEach(function(p){var ve=!m||p.dataset.marca===m;p.hidden=!ve;if(ve)n++});
+    var n=0,deLaPrenda=!pr||s.id===pr;
+    s.querySelectorAll(".prod").forEach(function(p){
+      var ve=deLaPrenda&&(!m||p.dataset.marca===m)&&(!ta||(p.dataset.talles||"").indexOf(" "+ta+" ")>=0);
+      p.hidden=!ve;if(ve)n++});
     s.hidden=n===0;
     s.querySelector(".cuenta").textContent=n+(n===1?" modelo":" modelos");
   });
-  var e=document.getElementById("estado");
-  e.hidden=!m;e.querySelector("b").textContent=nombre;
-  if(m&&bajar)e.scrollIntoView({behavior:"smooth",block:"start"});
+  var e=document.getElementById("estado"),hay=partes.length>0;
+  e.hidden=!hay;fL.hidden=!hay;e.querySelector("b").textContent=partes.join(" · ");
+  var total=document.querySelectorAll(".prod:not([hidden])").length;
+  if(hay&&total===0){e.querySelector("b").textContent=partes.join(" · ")+": no hay ahora, pedilo por WhatsApp";}
+  if(hay&&bajar)e.scrollIntoView({behavior:"smooth",block:"start"});
 }
-document.querySelectorAll(".marca").forEach(function(b){b.addEventListener("click",function(){filtrar(b.dataset.marca,true)})});
+[fP,fM,fT].forEach(function(s){s.addEventListener("change",function(){filtrar(true)})});
+function limpiar(){fP.value=fM.value=fT.value="";filtrar(false)}
+fL.addEventListener("click",limpiar);
+document.querySelector("#estado button").addEventListener("click",function(){limpiar();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"})});
 document.querySelectorAll("[data-filtro]").forEach(function(a){a.addEventListener("click",function(ev){
-  if(a.dataset.filtro){ev.preventDefault();filtrar(a.dataset.filtro,true)}else filtrar("")
+  if(a.dataset.filtro){ev.preventDefault();limpiar();fM.value=a.dataset.filtro;filtrar(true)}else limpiar()
 })});
-document.querySelector("#estado button").addEventListener("click",function(){filtrar("");document.getElementById("catalogo").scrollIntoView({behavior:"smooth"})});
 </script>
 </body>
 </html>
