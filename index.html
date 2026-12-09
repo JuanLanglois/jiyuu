@@ -58,6 +58,9 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .destacado{display:grid;grid-template-columns:44% 56%;background:var(--tinta);color:var(--papel);text-decoration:none}
 .destacado-foto{aspect-ratio:4/5;overflow:hidden;background:#222}
 .destacado-foto img{width:100%;height:100%;object-fit:cover;object-position:88% 30%}
+/* Ken Burns: zoom lentísimo de ida y vuelta sobre la foto del destacado. */
+.destacado-foto img{transform-origin:60% 35%;animation:acercar 14s ease-in-out infinite alternate}
+@keyframes acercar{from{transform:scale(1)}to{transform:scale(1.06)}}
 .destacado-texto{padding:16px 16px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
 .eti{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#b4b3ae}
 .destacado .gotica{font-size:clamp(34px,11vw,52px)}
@@ -87,16 +90,14 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 
 
 /* Feria: texto y mapa. El mapa va en gris para que no rompa la paleta; vuelve al color al tocarlo. */
-.feria{padding-top:48px}
-.feria .wrap{display:grid;gap:18px}
-.feria h2{font-size:56px;line-height:1}
-.feria .eti{font:700 11px var(--texto);text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);margin-bottom:4px}
-.feria-lugar{font:700 17px/1.35 var(--texto);margin-top:12px}
-.feria-nota{color:var(--tenue);margin:10px 0 18px;max-width:46ch}
+.feria-texto{align-self:center}
+.feria-lugar{font:700 17px/1.35 var(--texto)}
+.feria-nota{color:var(--tenue);margin:13px 0 21px;max-width:46ch}
+.feria .pedir{display:inline-block;padding:15px 34px}
 .feria-mapa{border:1px solid var(--tinta);aspect-ratio:4/3;overflow:hidden}
 .feria-mapa iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1) contrast(1.05);transition:filter .3s}
 .feria-mapa:hover iframe,.feria-mapa:focus-within iframe{filter:none}
-@media (min-width:768px){.feria .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px}.feria h2{font-size:72px}.feria-mapa{aspect-ratio:16/10}}
+@media (min-width:768px){.feria-mapa{aspect-ratio:16/9}}
 /* Barra de filtros: tres desplegables nativos (en el celular abren la rueda del sistema). */
 .filtros{padding:18px 0 4px}
 .filtros-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
@@ -142,7 +143,11 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .foto.doble{position:relative}
 .foto.doble .atras{position:absolute;inset:0;opacity:0;transition:opacity .25s}
 .foto.doble.girada .atras{opacity:1}
-@media (hover:hover){.foto.doble:hover .atras{opacity:1}}
+/* Compu con mouse: pasando por la tarjeta, la foto cruza a la espalda. En el celular sigue el botón. */
+@media (hover:hover){
+  .foto.doble .atras{transition:opacity .55s cubic-bezier(.4,0,.2,1)}
+  .prod:hover .foto.doble .atras{opacity:1}
+}
 .girar{position:absolute;left:8px;bottom:8px;font:700 11px var(--texto);text-transform:uppercase;letter-spacing:.05em;padding:12px 14px;background:var(--papel);color:var(--tinta);border:1px solid var(--tinta);cursor:pointer}
 .girar:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 /* Tarjeta tipográfica para las prendas que todavía no tienen foto */
@@ -178,48 +183,98 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .pedir.apagado:hover{background:var(--tinta)}
 .pedir.encargo.apagado:hover{background:transparent;color:var(--tinta)}
 
-/* Combos */
-.combos{margin-top:44px;background:var(--tinta);color:var(--papel)}
-.combos>.wrap{padding:0;max-width:none}
-.combos-foto{aspect-ratio:633/843;max-height:300px;overflow:hidden}
-.combos-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.combos-texto{padding:30px 14px 36px}
-.combos h2{font-size:56px}
-.combos .nota{margin-top:8px;color:#b4b3ae;font-size:14px}
-.combos ul{list-style:none;padding:0;margin-top:20px;border-top:1px solid #3a3a3a}
-.combos li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid #3a3a3a}
-.combos li b{font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.combos .pedir{margin-top:22px;background:var(--papel);color:var(--tinta);font-size:13px;padding:15px}
+/* Cinta de marcas: franja negra de lado a lado entre el catálogo y combos. Loop horizontal lento,
+   sólo con transform: el contenido va dos veces y la pista se corre la mitad de su ancho. */
+.cinta{margin-top:55px;background:var(--tinta);color:var(--papel);overflow:hidden;border-block:1px solid var(--tinta)}
+.cinta-pista{display:flex;width:max-content;animation:cinta 110s linear infinite}
+.cinta:hover .cinta-pista{animation-play-state:paused}
+.cinta-tira{display:flex;align-items:center;flex:none;white-space:nowrap;font-family:var(--gotica);font-weight:700;font-size:34px;line-height:1;padding:13px 0}
+.cinta-tira span{padding:0 21px}
+.cinta-tira i{font-style:normal;color:#7d7c78}
+@keyframes cinta{to{transform:translateX(-50%)}}
+@media (min-width:700px){.cinta{margin-top:89px}.cinta-tira{font-size:55px;padding:21px 0}.cinta-tira span{padding:0 34px}}
 
-/* Guía de talles */
-.guia{padding:40px 0 10px}
-.guia h2{font-size:44px;border-bottom:1px solid var(--tinta);padding-bottom:8px}
-.guia p{color:var(--tenue);font-size:14px;margin:12px 0}
-.guia table{border-collapse:collapse;width:100%;max-width:640px;text-align:center;font-variant-numeric:tabular-nums;font-size:19px}
-.guia th,.guia td{padding:16px 8px;border-bottom:1px solid var(--linea)}
-.guia th{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);font-weight:700}
-.guia td:first-child,.guia th:first-child{text-align:left;font-weight:800}
-.guia th:not(:first-child){color:var(--tinta)}
-.ficha{display:block;width:100%;max-width:340px;height:auto;margin:6px auto 18px}
-.guia .guia-nota{font-size:13px;margin-top:12px}
-.guia-sub{font:800 13px var(--texto);text-transform:uppercase;letter-spacing:.1em;margin:34px 0 4px}
-.rangos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 26px;max-width:640px}
-.rango{border:1px solid var(--tinta);padding:14px 16px}
-.rango b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);margin-bottom:4px}
-.rango span{font-size:26px;font-weight:800;letter-spacing:-.01em}
-.guia .rango p{margin:6px 0 0;font-size:13px}
+/* Aparición al scrollear: la clase .aparece la pone el JS. Sin JS, o con movimiento reducido, no se agrega. */
+.aparece{opacity:0;transform:translateY(12px);transition:opacity .45s cubic-bezier(.2,.6,.2,1),transform .45s cubic-bezier(.2,.6,.2,1)}
+.aparece.visto{opacity:1;transform:none}
+
+/* Secciones finales (combos, talles y feria): un solo sistema.
+   El mismo encabezado que el catálogo (etiqueta, gótica y línea de 1 px) y un ritmo áureo:
+   34 / 55 / 89 px de aire y columnas de 5fr / 8fr (1 : 1,6). */
+.final{padding-top:55px}
+.final-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:13px;border-bottom:1px solid var(--tinta);padding-bottom:8px;margin-bottom:34px}
+.final-cab .eti{color:var(--tenue);margin-bottom:8px}
+.final-cab h2{font-size:42px}
+.final-cab>span{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tenue);font-weight:600;text-align:right;padding-bottom:2px}
+.final-cuerpo{display:grid;gap:34px}
+@media (min-width:700px){.final{padding-top:89px}.final-cab h2{font-size:56px}}
+@media (min-width:1024px){.final-cuerpo{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:55px}}
+
+/* Combos */
+/* Combos: bloque negro contenido en .wrap, como el destacado de arriba. Foto 5fr / texto 8fr. */
+.combos-caja{display:grid;background:var(--tinta);color:var(--papel)}
+.combos-foto{aspect-ratio:5/4;max-height:300px;overflow:hidden;background:#222;position:relative}
+.combos-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.combos-texto{padding:34px 21px}
+.combos .nota{color:#b4b3ae;font-size:14px;max-width:55ch}
+.combos ul{list-style:none;padding:0;margin-top:21px;border-top:1px solid #3a3a3a}
+.combos li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid #3a3a3a}
+.combos li b{font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.combos .pedir{margin-top:21px;background:var(--papel);color:var(--tinta);font-size:13px;padding:15px}
+.combos .pedir:hover{background:#dcdbd6}
 @media (min-width:700px){
-  .guia-cuerpo{display:grid;grid-template-columns:minmax(280px,440px) minmax(0,640px);gap:64px;align-items:center}
-  .ficha{max-width:440px;margin:0}
+  .combos-caja{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+  .combos-foto{aspect-ratio:auto;max-height:none}
+  .combos-foto img{position:absolute;inset:0}
+  .combos-texto{padding:55px;align-self:center}
+  .combos .pedir{display:inline-block;padding:15px 34px}
 }
 
-/* Pie */
-footer{margin-top:48px;background:var(--tinta);color:var(--papel);padding:40px 0 46px}
-footer .logo img{height:64px;width:auto}
-footer ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:8px;font-size:15px}
+/* Guía de talles */
+/* Guía de talles compacta: dibujo chico + las dos tablas lado a lado. En el celular, pestañas
+   (las arma el JS; sin JS se ven las dos tablas, una debajo de la otra). */
+.guia-dibujo{display:grid;grid-template-columns:110px minmax(0,1fr);gap:21px;align-items:center}
+.ficha{display:block;width:100%;height:auto}
+.guia-dibujo p{color:var(--tenue);font-size:13px;line-height:1.45}
+.guia-dibujo p b{color:var(--tinta);font-weight:800}
+.guia-dibujo p+p{margin-top:8px}
+.guia-tablas{display:grid;gap:34px}
+.guia-sub{font:800 12px var(--texto);text-transform:uppercase;letter-spacing:.1em;padding-bottom:8px}
+.guia table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}
+.guia th,.guia td{padding:7px 8px;border-bottom:1px solid var(--linea)}
+.guia thead th{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;border-bottom-color:var(--tinta)}
+.guia td:first-child,.guia th:first-child{text-align:left;font-weight:800}
+.pestanas{display:none;border-bottom:1px solid var(--tinta);margin-bottom:-13px}
+.pestanas button{flex:1;height:44px;background:transparent;border:1px solid var(--tinta);border-bottom:0;font:700 12px var(--texto);text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+.pestanas button+button{border-left:0}
+.pestanas button[aria-selected=true]{background:var(--tinta);color:var(--papel)}
+.pestanas button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+@media (max-width:699px){
+  .guia-tablas.con-pestanas .pestanas{display:flex}
+  .guia-tablas.con-pestanas .guia-tabla[hidden]{display:none}
+  .guia-tablas.con-pestanas .guia-sub{display:none}
+}
+@media (min-width:700px){
+  .guia-tablas{grid-template-columns:1fr 1fr;gap:34px 55px;align-items:start}
+  .guia-tabla[hidden]{display:block}
+}
+@media (min-width:1024px){
+  .guia-dibujo{grid-template-columns:1fr;max-width:300px;gap:21px}
+  .ficha{max-width:220px}
+}
+
+/* Pie: el wordmark enorme de borde a borde, recortado abajo, y los links en tres columnas. */
+footer{margin-top:89px;background:var(--tinta);color:var(--papel);padding-bottom:34px}
+.pie-marca{display:block;container-type:inline-size;text-decoration:none;padding-top:21px;border-bottom:1px solid #3a3a3a}
+/* 9/12: el logo de la marca, no la gótica (en gótica la «J» se leía «T»). */
+.pie-marca img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto 34px}
+.pie-cols{display:grid;gap:34px;padding-top:34px}
+.pie-tit{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#8f8e89;margin-bottom:13px}
+footer ul{list-style:none;padding:0;display:grid;gap:8px;font-size:15px}
 footer ul a{text-underline-offset:3px}
-footer .cambio{color:#a3a29d;max-width:46ch}
-footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
+footer .cambio{margin:0;color:#c9c8c4;font-size:14px;line-height:1.5;max-width:40ch}
+footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
+@media (min-width:700px){.pie-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:55px;padding-top:55px}}
 
 @media (max-width:389px){
   .pedir{font-size:11px;letter-spacing:.02em}
@@ -237,14 +292,8 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
   .fila{margin:0;padding:0 0 4px}
   .grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}
   .seccion{padding-top:40px}
-  .seccion-cab h2,.guia h2{font-size:56px}
+  .seccion-cab h2{font-size:56px}
   .prod h3{font-size:28px}
-  .combos .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-  .combos-foto{aspect-ratio:auto;max-height:none;height:100%}
-  .combos-texto{padding:48px 40px;align-self:center}
-  .combos h2{font-size:72px}
-  footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:0 60px;align-items:end}
-  footer ul{margin-top:0}
 }
 @media (min-width:1024px){
   html{scroll-padding-top:72px}
@@ -263,6 +312,13 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 @media (min-width:1500px){
   .grilla{grid-template-columns:repeat(5,minmax(0,1fr))}
   .destacado-foto{height:380px}
+}
+/* Movimiento reducido: sin cinta, sin zoom, sin apariciones ni fundidos. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cinta-pista,.destacado-foto img{animation:none}
+  .aparece{opacity:1;transform:none;transition:none}
+  .foto.doble .atras,.feria-mapa iframe{transition:none}
 }
 </style>
 </head>
@@ -671,10 +727,13 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <a class="pedir encargo" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20encargar%20la%20remera%20Mixed%20Emotion%20%28Blanca%2C%20cupido%20con%20arco%29%0A%C2%BFQu%C3%A9%20precio%20y%20talles%20hay%3F%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/mixed_emotion_cupido_blanca.html" target="_blank" rel="noopener">Encargar por WhatsApp</a></div></article>
 </div></div></section>
 
-<section class="combos" id="combos"><div class="wrap">
+<section class="cinta" aria-label="Marcas que trabajamos"><div class="cinta-pista"><p class="cinta-tira"><span>Corteiz</span><i aria-hidden="true">·</i><span>Hellstar</span><i aria-hidden="true">·</i><span>Chrome Hearts</span><i aria-hidden="true">·</i><span>Emotions Never Die</span><i aria-hidden="true">·</i><span>Sp5der</span><i aria-hidden="true">·</i><span>Essentials</span><i aria-hidden="true">·</i><span>Jordan</span><i aria-hidden="true">·</i><span>Calvin Klein</span><i aria-hidden="true">·</i><span>Amiri</span><i aria-hidden="true">·</i><span>Syna World</span><i aria-hidden="true">·</i><span>Valley Dreams</span><i aria-hidden="true">·</i><span>Valley</span><i aria-hidden="true">·</i><span>Dsquared2</span><i aria-hidden="true">·</i><span>Purple Brand</span><i aria-hidden="true">·</i><span>Adidas 03</span><i aria-hidden="true">·</i></p><p class="cinta-tira" aria-hidden="true"><span>Corteiz</span><i aria-hidden="true">·</i><span>Hellstar</span><i aria-hidden="true">·</i><span>Chrome Hearts</span><i aria-hidden="true">·</i><span>Emotions Never Die</span><i aria-hidden="true">·</i><span>Sp5der</span><i aria-hidden="true">·</i><span>Essentials</span><i aria-hidden="true">·</i><span>Jordan</span><i aria-hidden="true">·</i><span>Calvin Klein</span><i aria-hidden="true">·</i><span>Amiri</span><i aria-hidden="true">·</i><span>Syna World</span><i aria-hidden="true">·</i><span>Valley Dreams</span><i aria-hidden="true">·</i><span>Valley</span><i aria-hidden="true">·</i><span>Dsquared2</span><i aria-hidden="true">·</i><span>Purple Brand</span><i aria-hidden="true">·</i><span>Adidas 03</span><i aria-hidden="true">·</i></p></div></section>
+
+<section class="final combos" id="combos"><div class="wrap">
+<div class="final-cab"><div><p class="eti">Llevá más</p><h2>Combos</h2></div><span>Desde la 2.ª prenda</span></div>
+<div class="combos-caja">
 <div class="combos-foto"><img src="img/callejon.jpg" alt="Remera Emotions Never Die negra puesta, en un callejón" width="633" height="843" loading="lazy"></div>
 <div class="combos-texto">
-<h2>Combos</h2>
 <p class="nota">Llevando más de una prenda, desde la segunda cada una sale $ 5.000 menos. Combiná lo que quieras.</p>
 <ul>
 <li><span>Básicas: Jordan, Nike, Calvin Klein, short Adidas 03, mallas</span><b>$ 25.000</b></li>
@@ -686,16 +745,13 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20armar%20un%20combo" target="_blank" rel="noopener">Armar un combo por WhatsApp</a>
 <p class="cambio">Cambio de talle dentro de los 7 días, con la prenda sin uso: sin lavar, sin manchas ni olor.</p>
 </div>
+</div>
 </div></section>
 
-<section class="guia" id="talles"><div class="wrap">
-<h2>Guía de talles</h2>
-<div class="rangos">
-<div class="rango"><b>Talles normales</b><span>S a XL</span></div>
-<div class="rango"><b>Talles especiales</b><span>6 al 16</span><p>Medidas en la segunda tabla.</p></div>
-</div>
-<p>Remeras oversize, talles normales. Medidas en centímetros.</p>
-<div class="guia-cuerpo">
+<section class="final guia" id="talles"><div class="wrap">
+<div class="final-cab"><div><p class="eti">Medidas</p><h2>Guía de talles</h2></div><span>En centímetros</span></div>
+<div class="final-cuerpo">
+<div class="guia-dibujo">
 <!-- Dibujo de ficha técnica hecho a mano: remera oversize de frente, A = largo, B = ancho. -->
 <svg class="ficha" viewBox="24 30 252 250" role="img" aria-labelledby="ficha-t">
 <title id="ficha-t">Remera oversize de frente. A: largo, del hombro junto al cuello hasta el ruedo. B: ancho, de axila a axila.</title>
@@ -717,7 +773,15 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <circle cx="178" cy="120" r="11" fill="#f2f1ee" stroke="#d0021b" stroke-width="1.4"/><text x="178" y="124.5">B</text>
 </g>
 </svg>
-<div class="guia-tabla">
+<div>
+<p><b>A · Largo:</b> del hombro, junto al cuello, hasta el ruedo. <b>B · Ancho:</b> de axila a axila.</p>
+<p>Remeras oversize, con la prenda apoyada plana. Pueden variar 1 o 2 cm.</p>
+</div>
+</div>
+<div class="guia-tablas">
+<div class="pestanas" role="tablist" aria-label="Tipo de talle"><button type="button" role="tab" id="p-comun" aria-controls="t-comun" aria-selected="true">Común</button><button type="button" role="tab" id="p-especial" aria-controls="t-especial" aria-selected="false">Especial</button></div>
+<div class="guia-tabla" id="t-comun" role="tabpanel" aria-labelledby="p-comun">
+<h3 class="guia-sub">Talle común</h3>
 <table>
 <thead><tr><th>Talle</th><th>A · Largo</th><th>B · Ancho</th></tr></thead>
 <tbody>
@@ -726,8 +790,9 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 <tr><td>L</td><td>75</td><td>60</td></tr>
 <tr><td>XL</td><td>77</td><td>62</td></tr>
 </tbody></table>
-<p class="guia-nota">Medidas en cm, con la prenda apoyada plana. Pueden variar 1 o 2 cm.</p>
-<h3 class="guia-sub">Talles especiales</h3>
+</div>
+<div class="guia-tabla" id="t-especial" role="tabpanel" aria-labelledby="p-especial">
+<h3 class="guia-sub">Talle especial</h3>
 <!-- Medidas de la tabla del proveedor de talles especiales (6/12/2026). -->
 <table>
 <thead><tr><th>Talle</th><th>A · Largo</th><th>B · Ancho</th></tr></thead>
@@ -742,32 +807,36 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 </tbody></table>
 </div>
 </div>
+</div>
 </div></section>
-<section class="feria" id="feria"><div class="wrap">
+<section class="final feria" id="feria"><div class="wrap">
+<div class="final-cab"><div><p class="eti">Los domingos</p><h2>Feria</h2></div><span>Villa Adelina</span></div>
+<div class="final-cuerpo">
 <div class="feria-texto">
-<p class="eti">Los domingos</p>
-<h2>Feria</h2>
 <p class="feria-lugar">Feria Comunitaria Sarratea y Las Vías<br>Moisés Lebensohn 1200, Villa Adelina · al lado de las vías del Belgrano Norte</p>
 <p class="feria-nota">Vení a ver la ropa, probártela y llevártela en el momento. Si buscás algo puntual, avisanos por WhatsApp y te lo separamos.</p>
 <a class="pedir" href="https://www.google.com/maps/search/?api=1&query=Feria+Comunitaria+Sarratea+y+Las+V%C3%ADas,+Villa+Adelina" target="_blank" rel="noopener">Cómo llegar</a>
 </div>
 <div class="feria-mapa"><iframe title="Mapa de la feria de Villa Adelina" src="https://www.google.com/maps?q=Feria+Comunitaria+Sarratea+y+Las+V%C3%ADas,+Villa+Adelina&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div>
 </div></section>
 </main>
 
-<footer><div class="wrap">
-<!-- Logo original de la cuenta, en vector y tal cual (versión blanca sobre fondo oscuro). -->
-<a class="logo" href="#" aria-label="Volver arriba"><img src="img/jiyuu_logo_blanco.svg" alt="Jiyuu" width="1518" height="717" loading="lazy"></a>
-<div>
+<footer>
+<div class="wrap"><a class="pie-marca" href="#" aria-label="Jiyuu, volver arriba"><img src="img/jiyuu_logo_blanco.svg" alt="" width="1518" height="717" loading="lazy"></a></div>
+<div class="wrap pie-cols">
+<div><p class="pie-tit">Contacto</p>
 <ul>
 <li><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp 11 3755-8056</a></li>
 <li><a href="https://www.instagram.com/jiyuuonline/" target="_blank" rel="noopener">Instagram @jiyuuonline</a></li>
-<li><a href="#feria">Feria: domingos en Sarratea y Las Vías, Villa Adelina</a></li>
-</ul>
-<p class="cambio">Cambio de talle dentro de los 7 días, con la prenda sin uso: sin lavar, sin manchas ni olor.</p>
-<small>Las fotos de producto son de referencia y fueron generadas a partir de las prendas reales.</small>
+</ul></div>
+<div><p class="pie-tit">Feria</p>
+<ul><li><a href="#feria">Domingos en Sarratea y Las Vías, Villa Adelina</a></li></ul></div>
+<div><p class="pie-tit">Cambios</p>
+<p class="cambio">Cambio de talle dentro de los 7 días, con la prenda sin uso: sin lavar, sin manchas ni olor.</p></div>
 </div>
-</div></footer>
+<div class="wrap"><small>Las fotos de producto son de referencia y fueron generadas a partir de las prendas reales.</small></div>
+</footer>
 
 <script>
 // Frente y espalda: el botón da vuelta la foto.
@@ -798,6 +867,14 @@ document.querySelectorAll(".prod").forEach(function(p){
     });
   });
 });
+// Guía de talles: en el celular, pestañas Común / Especial. Sin JS se ven las dos tablas.
+(function(){
+  var caja=document.querySelector(".guia-tablas");if(!caja)return;
+  var tabs=caja.querySelectorAll("[role=tab]");
+  function elegir(t){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on})}
+  tabs.forEach(function(t){t.addEventListener("click",function(){elegir(t)})});
+  caja.classList.add("con-pestanas");elegir(tabs[0]);
+})();
 // Marcas: filtran la grilla sin recargar, bajan a ella y dicen qué se está viendo.
 var fP=document.getElementById("f-prenda"),fM=document.getElementById("f-marca"),fT=document.getElementById("f-talle"),fL=document.getElementById("f-limpiar");
 function filtrar(bajar){
@@ -825,6 +902,24 @@ document.querySelector("#estado button").addEventListener("click",function(){lim
 document.querySelectorAll("[data-filtro]").forEach(function(a){a.addEventListener("click",function(ev){
   if(a.dataset.filtro){ev.preventDefault();limpiar();fM.value=a.dataset.filtro;filtrar(true)}else limpiar()
 })});
+// Aparición al scrollear: fade y 12 px hacia arriba, escalonado entre las tarjetas de una misma fila.
+(function(){
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var io=new IntersectionObserver(function(entradas){
+    var nuevas=entradas.filter(function(e){return e.isIntersecting});
+    nuevas.sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left});
+    var fila=null,i=0;
+    nuevas.forEach(function(e){
+      var t=e.boundingClientRect.top;
+      if(fila===null||Math.abs(t-fila)>24){fila=t;i=0}
+      e.target.style.transitionDelay=Math.min(i,5)*70+"ms";i++;
+      e.target.classList.add("visto");io.unobserve(e.target);
+    });
+  },{rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".prod,.final-cab,.combos-caja,.guia-dibujo,.guia-tabla,.feria-texto,.feria-mapa").forEach(function(el){
+    el.classList.add("aparece");io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
