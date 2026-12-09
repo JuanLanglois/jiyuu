@@ -35,7 +35,9 @@ button{font:inherit;color:inherit}
 h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-spacing:0}
 
 /* Franja y cabecera */
-.aviso{background:var(--tinta);color:var(--papel);text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aviso .solo-ancho{display:none}
+@media (min-width:1024px){.aviso .solo-ancho{display:inline}}
+.aviso{display:block;text-decoration:none;background:var(--tinta);color:var(--papel);text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .barra{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--tinta)}
 .barra .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
 .barra .logo img{height:36px;width:auto}
@@ -93,8 +95,10 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
   font:700 14px var(--texto);color:var(--tinta);text-overflow:ellipsis}
 .filtros select.activo{background-color:var(--tinta);color:var(--papel);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23f2f1ee'/%3E%3C/svg%3E")}
+.filtros .leyenda{grid-column:1/-1;padding-top:2px}
+.filtros .estado{padding-top:10px}
 #f-limpiar{grid-column:1/-1;justify-self:start;background:none;border:0;padding:6px 0;font:600 13px var(--texto);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (min-width:1024px){.filtros-fila{grid-template-columns:repeat(3,240px) auto}#f-limpiar{grid-column:auto;align-self:center}}
+@media (min-width:1024px){.filtros-fila{grid-template-columns:repeat(3,240px) auto 1fr}#f-limpiar{grid-column:auto;align-self:center}.filtros .leyenda{grid-column:-2;justify-self:end;align-self:center;padding:0}}
 /* Marcas como índice de texto: las fotos ya están en el catálogo, acá sólo se filtra. */
 .marcas .fila{gap:0 2px;margin-bottom:6px}
 .marca{flex:0 0 auto;flex-direction:row;align-items:baseline;gap:5px;padding:9px 12px;border:1px solid transparent}
@@ -251,13 +255,13 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 </style>
 </head>
 <body>
-<p class="aviso">Villa Adelina · Pedidos por WhatsApp</p>
+<a class="aviso" href="#combos">Desde la 2.ª prenda, $ 5.000 menos cada una<span class="solo-ancho"> · Feria los domingos en Villa Adelina · Pedidos por WhatsApp</span></a>
 <header class="barra"><div class="wrap">
 <!-- Logo original de la cuenta, en vector y tal cual (versión negra sobre fondo claro). -->
 <a class="logo" href="#" aria-label="Jiyuu, inicio"><img src="img/jiyuu_logo.svg" alt="Jiyuu" width="1518" height="717"></a>
-<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#verano">Verano</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a class="solo-ancho" href="#encargo">Por encargo</a><a href="#combos">Combos</a><a class="solo-ancho" href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
+<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#verano">Verano</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a class="solo-ancho" href="#encargo">Por encargo</a><a href="#combos">Combos</a><a href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div></header>
-<nav class="subnav" aria-label="Ir a una sección"><a href="#catalogo" data-filtro="">Todo</a><a href="#remeras">Remeras</a><a href="#shorts">Shorts</a><a href="#verano">Verano</a><a href="#encargo">Por encargo</a><a href="#talles">Talles</a></nav>
+
 
 <main>
 <h1 class="oculto">Jiyuu, ropa urbana de marca en Villa Adelina</h1>
@@ -274,11 +278,10 @@ footer small{display:block;margin-top:18px;color:#7d7c78;font-size:11px}
 </div></section>
 
 <section class="filtros" id="catalogo" aria-label="Filtrar el catálogo"><div class="wrap">
-<div class="filtros-fila"><label><span>Prenda</span><select id="f-prenda"><option value="">Todas</option><option value="remeras">Remeras</option><option value="shorts">Shorts</option><option value="verano">Verano</option><option value="conjuntos">Conjuntos</option><option value="encargo">Por encargo</option></select></label><label><span>Marca</span><select id="f-marca"><option value="">Todas</option><option value="corteiz">Corteiz (2)</option><option value="hellstar">Hellstar (3)</option><option value="emotions-never-die">Emotions Never Die (4)</option><option value="sp5der">Sp5der (1)</option><option value="essentials">Essentials (5)</option><option value="jordan">Jordan (6)</option><option value="calvin-klein">Calvin Klein (2)</option><option value="amiri">Amiri (4)</option><option value="syna-world">Syna World (1)</option><option value="valley-dreams">Valley Dreams (2)</option><option value="dsquared2">Dsquared2 (1)</option><option value="purple-brand">Purple Brand (1)</option><option value="adidas-03">Adidas 03 (2)</option><option value="adidas-neon">Adidas Neón (7)</option></select></label><label><span>Talle</span><select id="f-talle"><option value="">Todos</option><optgroup label="Talle común"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></optgroup><optgroup label="Talle especial"><option value="6">6</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></optgroup></select></label><button type="button" id="f-limpiar" hidden>Limpiar</button></div>
+<div class="filtros-fila"><label><span>Prenda</span><select id="f-prenda"><option value="">Todas</option><option value="remeras">Remeras</option><option value="shorts">Shorts</option><option value="verano">Verano</option><option value="conjuntos">Conjuntos</option><option value="encargo">Por encargo</option></select></label><label><span>Marca</span><select id="f-marca"><option value="">Todas</option><option value="corteiz">Corteiz (2)</option><option value="hellstar">Hellstar (3)</option><option value="emotions-never-die">Emotions Never Die (4)</option><option value="sp5der">Sp5der (1)</option><option value="essentials">Essentials (5)</option><option value="jordan">Jordan (6)</option><option value="calvin-klein">Calvin Klein (2)</option><option value="amiri">Amiri (4)</option><option value="syna-world">Syna World (1)</option><option value="valley-dreams">Valley Dreams (2)</option><option value="dsquared2">Dsquared2 (1)</option><option value="purple-brand">Purple Brand (1)</option><option value="adidas-03">Adidas 03 (2)</option><option value="adidas-neon">Adidas Neón (7)</option></select></label><label><span>Talle</span><select id="f-talle"><option value="">Todos</option><optgroup label="Talle común"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></optgroup><optgroup label="Talle especial"><option value="6">6</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></optgroup></select></label><button type="button" id="f-limpiar" hidden>Limpiar</button>
+<p class="leyenda"><span><i class="ok"></i>En stock</span><span><i class="ped"></i>A pedido</span></p></div>
+<p class="estado" id="estado" hidden>Mostrando: <b></b> · <button type="button">Ver todo</button></p>
 </div></section>
-
-<a class="franja" href="#combos">Desde la 2.ª prenda, $ 5.000 menos cada una · <b>Ver combos</b></a>
-<div class="wrap"><p class="estado" id="estado" hidden>Mostrando: <b></b> · <button type="button">Ver todo</button></p><p class="leyenda"><span><i class="ok"></i>En stock</span><span><i class="ped"></i>A pedido: lo traemos</span></p></div>
 
 <section class="seccion" id="remeras"><div class="wrap">
 <div class="seccion-cab"><h2>Remeras</h2><span class="cuenta">20 modelos</span></div>
