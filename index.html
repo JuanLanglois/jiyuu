@@ -1068,7 +1068,7 @@ if(location.hash==="#pedido"&&CARRO.length)mostrar(true);
 // Filtros en panel: el botón «Filtrar» de la barra lo abre; «Ver la ropa», Escape o tocar afuera lo cierran.
 (function(){
   var b=document.getElementById("abrir-filtros"),pn=document.getElementById("panel-filtros");
-  function abrirF(si){pn.style.top=Math.max(0,document.querySelector(".barra").getBoundingClientRect().bottom)+"px";pn.hidden=!si;b.setAttribute("aria-expanded",si);if(si)pn.querySelector("select").focus()}
+  function abrirF(si){var t=Math.max(0,document.querySelector(".barra").getBoundingClientRect().bottom);pn.style.top=t+"px";pn.style.maxHeight=(window.innerHeight-t)+"px";pn.hidden=!si;b.setAttribute("aria-expanded",si);if(si)pn.querySelector("select").focus()}
   b.addEventListener("click",function(){abrirF(pn.hidden)});
   document.getElementById("pf-cerrar").addEventListener("click",function(){abrirF(false)});
   var listo=document.getElementById("f-listo");
