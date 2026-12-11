@@ -436,6 +436,13 @@ footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
 @media (max-width:340px){.barra nav{gap:7px;font-size:10.5px;letter-spacing:.02em}}
 .barra nav .cuenta{display:inline-block;min-width:1.5em;padding:0 .3em;margin-left:.15em;border-radius:1em;background:var(--tinta);color:var(--papel);font-size:.85em;line-height:1.5em;text-align:center;letter-spacing:0;text-decoration:none;vertical-align:.05em}
 .pf-pie{position:sticky;bottom:0;background:var(--papel);padding:12px 0 4px;margin-top:14px}
+.destacado{position:relative}
+.destacado>*:not(.brillos){position:relative;z-index:1}
+.brillos{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.brillos i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(255,255,255,.55);opacity:0;animation:titilar var(--d,5s) ease-in-out var(--r,0s) infinite}
+.brillos i.g{width:3px;height:3px;box-shadow:0 0 6px 2px rgba(255,255,255,.5)}
+@keyframes titilar{0%,100%{opacity:0;transform:scale(.6)}45%{opacity:var(--o,.6);transform:scale(1)}60%{opacity:var(--o,.6)}}
+@media (prefers-reduced-motion:reduce){.brillos i{animation:none;opacity:calc(var(--o,.6)*.5)}}
 </style>
 </head>
 <body>
@@ -450,7 +457,7 @@ footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
 <main>
 <h1 class="oculto">Jiyuu, ropa urbana de marca en Villa Adelina</h1>
 <section class="entrada"><div class="wrap">
-<div class="destacado">
+<div class="destacado"><div class="brillos" aria-hidden="true"></div>
 <div class="destacado-foto"><img src="img/portada.jpg" alt="Thiago con la remera Essentials blanca, contra una pared de ladrillo de noche" width="880" height="1100" fetchpriority="high"></div>
 <div class="destacado-texto">
 <p class="eti">Remeras y shorts</p>
@@ -489,11 +496,11 @@ footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
 <p class="precio">$ 30.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Essentials%20%28Negra%2C%20logo%20gris%20chico%20adelante%20y%20grande%20atr%C3%A1s%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_remera_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="corteiz" data-talles=" XL " id="corteiz_negra" data-wa="Hola, quiero la remera Corteiz (Negra)" data-nom="Remera Corteiz (Negra)" data-precio="30000" data-combo="1" data-suf="https://juanlanglois.github.io/jiyuu/p/corteiz_negra.html">
+<article class="prod" data-marca="corteiz" data-talles=" S L XL " id="corteiz_negra" data-wa="Hola, quiero la remera Corteiz (Negra)" data-nom="Remera Corteiz (Negra)" data-precio="30000" data-combo="1" data-suf="https://juanlanglois.github.io/jiyuu/p/corteiz_negra.html">
 <div class="foto doble"><img class="frente" src="img/corteiz_negra.jpg" alt="Remera Corteiz, Negra, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/corteiz_negra_espalda.jpg" alt="Remera Corteiz, Negra, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Corteiz</h3><p class="det">Negra</p>
 <p class="precio">$ 30.000</p>
-<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
+<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Corteiz%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/corteiz_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 <article class="prod" data-marca="hellstar" data-talles=" XXL " id="hellstar_blanca" data-wa="Hola, quiero la remera Hellstar (Blanca)" data-nom="Remera Hellstar (Blanca)" data-precio="30000" data-combo="1" data-suf="https://juanlanglois.github.io/jiyuu/p/hellstar_blanca.html">
 <div class="foto doble"><img class="frente" src="img/hellstar_blanca.jpg" alt="Remera Hellstar, Blanca, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/hellstar_blanca_espalda.jpg" alt="Remera Hellstar, Blanca, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
@@ -507,17 +514,17 @@ footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
 <p class="precio">$ 40.000</p><p class="precio promo">2 por $ 60.000</p>
 <div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotions%20Never%20Die%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/emotions_never_die_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="emotions-never-die" data-talles=" L " id="emotions_never_die_blanca" data-wa="Hola, quiero la remera Emotions Never Die (Blanca)" data-nom="Remera Emotions Never Die (Blanca)" data-precio="40000" data-combo="1" data-suf="https://juanlanglois.github.io/jiyuu/p/emotions_never_die_blanca.html">
+<article class="prod" data-marca="emotions-never-die" data-talles=" M L XXL " id="emotions_never_die_blanca" data-wa="Hola, quiero la remera Emotions Never Die (Blanca)" data-nom="Remera Emotions Never Die (Blanca)" data-precio="40000" data-combo="1" data-suf="https://juanlanglois.github.io/jiyuu/p/emotions_never_die_blanca.html">
 <div class="foto doble"><img class="frente" src="img/emotions_never_die_blanca.jpg" alt="Remera Emotions Never Die, Blanca, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/emotions_never_die_blanca_espalda.jpg" alt="Remera Emotions Never Die, Blanca, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Emotions Never Die</h3><p class="det">Blanca</p>
 <p class="precio">$ 40.000</p><p class="precio promo">2 por $ 60.000</p>
-<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle falta" data-t="M" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
+<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle falta" data-t="S" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotions%20Never%20Die%20%28Blanca%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/emotions_never_die_blanca.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
-<article class="prod" data-marca="emotions-never-die" data-talles=" S M " id="emotion_angelito_negra" data-wa="Hola, quiero la remera Emotion angelito (Negra)" data-nom="Remera Emotion angelito (Negra)" data-precio="40000" data-combo="1" data-suf="https://juanlanglois.github.io/jiyuu/p/emotion_angelito_negra.html">
+<article class="prod" data-marca="emotions-never-die" data-talles=" S M L XL XXL " id="emotion_angelito_negra" data-wa="Hola, quiero la remera Emotion angelito (Negra)" data-nom="Remera Emotion angelito (Negra)" data-precio="40000" data-combo="1" data-suf="https://juanlanglois.github.io/jiyuu/p/emotion_angelito_negra.html">
 <div class="foto doble"><img class="frente" src="img/emotion_angelito_negra.jpg" alt="Remera Emotion angelito, Negra, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/emotion_angelito_negra_espalda.jpg" alt="Remera Emotion angelito, Negra, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
 <div class="info"><p class="tipo">Remera</p><h3>Emotion angelito</h3><p class="det">Negra</p>
 <p class="precio">$ 40.000</p><p class="precio promo">2 por $ 60.000</p>
-<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle falta" data-t="L" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">L</button><button type="button" class="talle falta" data-t="XL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XL</button><button type="button" class="talle falta" data-t="XXL" data-ped="1" aria-pressed="false" title="Sin stock: lo traemos a pedido">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
+<div class="talles" role="group" aria-label="Talles"><button type="button" class="talle" data-t="S" aria-pressed="false">S</button><button type="button" class="talle" data-t="M" aria-pressed="false">M</button><button type="button" class="talle" data-t="L" aria-pressed="false">L</button><button type="button" class="talle" data-t="XL" aria-pressed="false">XL</button><button type="button" class="talle" data-t="XXL" aria-pressed="false">XXL</button></div><a class="guia-link" href="#talles">Guía de talles</a>
 <a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Emotion%20angelito%20%28Negra%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/emotion_angelito_negra.html" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>
 <article class="prod" data-marca="chrome-hearts" data-talles=" M XXL " id="chrome_hearts_negra" data-wa="Hola, quiero la remera Chrome Hearts (Negra, cruces rosas)" data-nom="Remera Chrome Hearts (Negra, cruces rosas)" data-precio="40000" data-combo="1" data-suf="https://juanlanglois.github.io/jiyuu/p/chrome_hearts_negra.html">
 <div class="foto doble"><img class="frente" src="img/chrome_hearts_negra.jpg" alt="Remera Chrome Hearts, Negra, cruces rosas, de frente" loading="lazy" width="900" height="1117"><img class="atras" src="img/chrome_hearts_negra_espalda.jpg" alt="Remera Chrome Hearts, Negra, cruces rosas, de espalda" loading="lazy" width="900" height="1117"><button type="button" class="girar" aria-pressed="false">Ver espalda</button></div>
@@ -1151,6 +1158,18 @@ document.querySelectorAll("[data-filtro]").forEach(function(a){a.addEventListene
     el.classList.add("aparece");io.observe(el);
   });
 })();
+
+(function(){var c=document.querySelector(".brillos");if(!c)return;var d=c.parentNode;
+function armar(){var R=d.getBoundingClientRect(),W=R.width,H=R.height,m=10,cajas=[],x=7,h="",n=W<700?12:55,k=0,t=0;
+d.querySelectorAll(".destacado-foto,.destacado-texto>*,.dest-prendas figure,.dest-prendas a,.dest-prendas img,.dest-prendas figcaption>*").forEach(function(e){var b=e.getBoundingClientRect();if(b.width)cajas.push([b.left-R.left-m,b.top-R.top-m,b.right-R.left+m,b.bottom-R.top+m])});
+function r(){x=(x*9301+49297)%233280;return x/233280}
+while(k<n&&t<n*40){t++;var px=r()*W,py=r()*H,g=r()<.15,lib=true;for(var q=0;q<cajas.length;q++){var b=cajas[q];if(px>b[0]&&px<b[2]&&py>b[1]&&py<b[3]){lib=false;break}}if(!lib)continue;k++;
+h+='<i'+(g?' class="g"':'')+' style="left:'+px.toFixed(0)+'px;top:'+py.toFixed(0)+'px;--d:'+(3.5+r()*5).toFixed(1)+'s;--r:-'+(r()*8).toFixed(1)+'s;--o:'+(.25+r()*.55).toFixed(2)+'"></i>'}
+c.innerHTML=h}
+var to,an=0;function ver(){if(d.offsetWidth!==an){an=d.offsetWidth;armar()}}
+addEventListener("resize",function(){clearTimeout(to);to=setTimeout(ver,200)});
+function listo(){ver();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(armar)}
+if(document.readyState==="complete")listo();else addEventListener("load",listo)})();
 </script>
 </body>
 </html>
