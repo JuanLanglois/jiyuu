@@ -185,14 +185,16 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .pedir.encargo.apagado:hover{background:transparent;color:var(--tinta)}
 
 /* Carrito: junta varias prendas y manda un solo WhatsApp. Sin pago: se arregla por chat. */
-.directo{align-self:center;font-size:12px;color:#6b6b6b;text-underline-offset:3px;margin-top:8px;padding:4px 0}
-.directo[hidden]{display:none}
 .pedir.listo{background:#2d6a3e}
 .carro-barra{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;background:var(--tinta);color:var(--papel);padding:14px 18px calc(14px + env(safe-area-inset-bottom));font:700 13px var(--texto);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
 .carro-barra[hidden]{display:none}
 .carro-barra b{font-size:16px;letter-spacing:0;font-variant-numeric:tabular-nums}
 @media (min-width:1024px){.carro-barra{left:auto;right:24px;bottom:24px;width:auto;min-width:340px;padding:14px 20px}}
 body.con-carro{padding-bottom:64px}
+body.carro-abierto{overflow:hidden}
+@keyframes latido{50%{transform:scale(1.03)}}
+.carro-barra.latido{animation:latido .35s ease-out}
+.carro-cab div{display:flex;gap:16px}
 .carro{position:fixed;inset:0;z-index:9;background:rgba(17,17,17,.55);display:flex;justify-content:flex-end}
 .carro[hidden]{display:none}
 .carro-panel{background:var(--papel);width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -875,7 +877,7 @@ footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
 <button type="button" class="carro-barra" id="carro-barra" hidden><span id="carro-cant">Tu pedido</span><b id="carro-total"></b></button>
 <div class="carro" id="carro" hidden role="dialog" aria-modal="true" aria-labelledby="carro-tit">
 <div class="carro-panel">
-<div class="carro-cab"><h2 id="carro-tit">Tu pedido</h2><button type="button" class="carro-cerrar" id="carro-cerrar">Cerrar</button></div>
+<div class="carro-cab"><h2 id="carro-tit">Tu pedido</h2><div><button type="button" class="carro-cerrar" id="carro-vaciar">Vaciar</button><button type="button" class="carro-cerrar" id="carro-cerrar">Cerrar</button></div></div>
 <ul class="carro-lista" id="carro-lista"></ul>
 <div class="carro-cuenta" id="carro-cuenta"></div>
 <p class="carro-nota">El pago y la entrega los arreglás con nosotros por WhatsApp.</p>
@@ -900,13 +902,13 @@ function guardar(){try{localStorage.setItem("jiyuu_carrito",JSON.stringify(CARRO
 function cuenta(){
   // Remeras y shorts de a dos, de las más caras a las más baratas: cada par paga como máximo $ 60.000.
   var bruto=0,combo=[],total=0;
-  CARRO.forEach(function(x){bruto+=x.precio;if(x.combo)combo.push(x.precio);else total+=x.precio});
+  CARRO.forEach(function(x){for(var k=0;k<(x.cant||1);k++){bruto+=x.precio;if(x.combo)combo.push(x.precio);else total+=x.precio}});
   combo.sort(function(a,b){return b-a});
   for(var i=0;i<combo.length;i+=2){total+=i+1<combo.length?Math.min(combo[i]+combo[i+1],TOPE):combo[i]}
   return {bruto:bruto,total:total,ahorro:bruto-total};
 }
 function pintar(){
-  var barra=document.getElementById("carro-barra"),c=cuenta(),n=CARRO.length;
+  var barra=document.getElementById("carro-barra"),c=cuenta(),n=CARRO.reduce(function(s,x){return s+(x.cant||1)},0);
   barra.hidden=!n;document.body.classList.toggle("con-carro",!!n);
   document.getElementById("carro-cant").textContent="Ver pedido ("+n+(n===1?" prenda)":" prendas)");
   document.getElementById("carro-total").textContent=plata(c.total);
@@ -914,20 +916,25 @@ function pintar(){
   CARRO.forEach(function(x,i){
     var li=document.createElement("li");
     li.innerHTML='<span class="n"></span><span class="p"></span><span class="t"></span><button type="button" class="q">Sacar</button>';
-    li.querySelector(".n").textContent=x.nom;li.querySelector(".p").textContent=plata(x.precio);
-    li.querySelector(".t").textContent="Talle "+x.t+(x.ped?" · a pedido":"");
-    li.querySelector(".q").addEventListener("click",function(){CARRO.splice(i,1);guardar();pintar();if(!CARRO.length)cerrar()});
+    var k=x.cant||1;li.querySelector(".n").textContent=x.nom;li.querySelector(".p").textContent=plata(x.precio*k);
+    li.querySelector(".t").textContent="Talle "+x.t+(k>1?" · "+k+" unidades":"")+(x.ped?" · a pedido":"");
+    li.querySelector(".q").textContent=k>1?"Sacar una":"Sacar";
+    li.querySelector(".q").addEventListener("click",function(){if(k>1)x.cant=k-1;else CARRO.splice(i,1);guardar();pintar();if(!CARRO.length)cerrar()});
     ul.appendChild(li);
   });
   var cu=document.getElementById("carro-cuenta");
   cu.innerHTML=(c.ahorro?'<p><span>Suelto</span><span>'+plata(c.bruto)+'</span></p><p class="ahorro"><span>2 por $\u00a060.000</span><span>\u2212 '+plata(c.ahorro)+'</span></p>':'')+'<p class="total"><span>Total</span><span>'+plata(c.total)+'</span></p>';
-  var txt=["Hola, quiero hacer este pedido:"].concat(CARRO.map(function(x){return "- "+x.nom+" · talle "+x.t+(x.ped?" (¿lo pueden traer?)":"")+" · "+plata(x.precio)}));
+  var txt=["Hola, quiero hacer este pedido:"].concat(CARRO.map(function(x){return "- "+((x.cant||1)>1?x.cant+" × ":"")+x.nom+" · talle "+x.t+(x.ped?" (¿lo pueden traer?)":"")+" · "+plata(x.precio*(x.cant||1))}));
   txt.push("Total: "+plata(c.total)+(c.ahorro?" (con el 2 por $ 60.000)":""));
   document.getElementById("carro-mandar").href="https://wa.me/5491137558056?text="+encodeURIComponent(txt.join("\n"));
 }
 var carro=document.getElementById("carro");
-function abrir(){carro.hidden=false;document.getElementById("carro-cerrar").focus()}
-function cerrar(){carro.hidden=true}
+function mostrar(si){carro.hidden=!si;document.body.classList.toggle("carro-abierto",si);if(si)document.getElementById("carro-cerrar").focus()}
+var empujado=false;
+function abrir(){if(location.hash!=="#pedido"){history.pushState(null,"","#pedido");empujado=true}mostrar(true)}
+function cerrar(){if(empujado&&location.hash==="#pedido"){empujado=false;history.back()}else{if(location.hash==="#pedido")history.replaceState(null,"",location.pathname+location.search);mostrar(false)}}
+window.addEventListener("popstate",function(){empujado=false;mostrar(location.hash==="#pedido"&&CARRO.length>0)});
+document.getElementById("carro-vaciar").addEventListener("click",function(){CARRO=[];guardar();pintar();cerrar()});
 document.getElementById("carro-barra").addEventListener("click",abrir);
 document.getElementById("carro-cerrar").addEventListener("click",cerrar);
 carro.addEventListener("click",function(e){if(e.target===carro)cerrar()});
@@ -936,15 +943,17 @@ document.querySelectorAll(".prod").forEach(function(p){
   var a=p.querySelector(".pedir"),chips=p.querySelectorAll(".talle");
   if(!chips.length)return;
   var pref=p.dataset.wa,suf=p.dataset.suf,agot=p.dataset.agotado==="1",precio=+p.dataset.precio||0,elegido=null;
-  var directo=null;
-  if(precio){directo=document.createElement("a");directo.className="directo";directo.target="_blank";directo.rel="noopener";directo.textContent="o pedí sólo esta prenda";directo.hidden=true;a.after(directo)}
-  function apagar(){a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.classList.add("apagado");a.classList.remove("listo");a.textContent="Elegí tu talle";if(directo)directo.hidden=true;elegido=null}
+  function apagar(){a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.classList.add("apagado");a.classList.remove("listo");a.textContent="Elegí tu talle";elegido=null}
   apagar();
   if(precio)a.addEventListener("click",function(e){
     if(!elegido)return;e.preventDefault();
-    CARRO.push({id:p.id,nom:p.dataset.nom,t:elegido.t,ped:elegido.ped,precio:precio,combo:p.dataset.combo==="1"});
-    guardar();pintar();a.classList.add("listo");a.textContent="Listo \u2713";
-    setTimeout(function(){if(elegido){a.classList.remove("listo");a.textContent="Agregar otra, talle "+elegido.t}},1600);
+    var ya=CARRO.filter(function(x){return x.id===p.id&&x.t===elegido.t})[0];
+    if(ya)ya.cant=(ya.cant||1)+1;else CARRO.push({id:p.id,nom:p.dataset.nom,t:elegido.t,ped:elegido.ped,precio:precio,combo:p.dataset.combo==="1",cant:1});
+    guardar();pintar();
+    var bar=document.getElementById("carro-barra");bar.classList.remove("latido");void bar.offsetWidth;bar.classList.add("latido");
+    chips.forEach(function(x){x.setAttribute("aria-pressed","false")});elegido=null;
+    a.classList.add("listo");a.textContent="Listo \u2713";a.removeAttribute("href");
+    setTimeout(function(){if(!elegido)apagar()},1200);
   });
   chips.forEach(function(b){
     b.addEventListener("click",function(){
@@ -955,12 +964,13 @@ document.querySelectorAll(".prod").forEach(function(p){
       var t=b.dataset.t,pedido=b.dataset.ped==="1"||agot;
       var url="https://wa.me/5491137558056?text="+encodeURIComponent([pref,"Talle: "+t+(pedido?", ¿lo pueden traer?":""),suf].join("\n"));
       a.removeAttribute("aria-disabled");a.classList.remove("apagado","listo");
-      if(precio){elegido={t:t,ped:pedido};a.href="#carro";a.removeAttribute("target");a.textContent="Agregar talle "+t;directo.href=url;directo.hidden=false}
+      if(precio){elegido={t:t,ped:pedido};a.href="#carro";a.removeAttribute("target");a.textContent="Agregar talle "+t}
       else{a.href=url;a.textContent=(a.classList.contains("encargo")?"Encargar":"Pedir")+" talle "+t+" por WhatsApp"}
     });
   });
 });
 pintar();
+if(location.hash==="#pedido"&&CARRO.length)mostrar(true);
 // Guía de talles: en el celular, pestañas Común / Especial. Sin JS se ven las dos tablas.
 (function(){
   var caja=document.querySelector(".guia-tablas");if(!caja)return;
