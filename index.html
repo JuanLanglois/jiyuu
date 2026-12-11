@@ -57,7 +57,7 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .entrada .wrap{padding:0}
 .destacado{display:grid;grid-template-columns:44% 56%;background:var(--tinta);color:var(--papel);text-decoration:none}
 .destacado-foto{aspect-ratio:4/5;overflow:hidden;background:#222}
-.destacado-foto img{width:100%;height:100%;object-fit:cover;object-position:88% 30%}
+.destacado-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 /* Ken Burns: zoom lentísimo de ida y vuelta sobre la foto del destacado. */
 .destacado-foto img{transform-origin:60% 35%;animation:acercar 14s ease-in-out infinite alternate}
 @keyframes acercar{from{transform:scale(1)}to{transform:scale(1.06)}}
@@ -111,7 +111,7 @@ h2,h3,.gotica{font-family:var(--gotica);font-weight:700;line-height:.95;letter-s
 .filtros .leyenda{grid-column:1/-1;padding-top:2px}
 .filtros .estado{padding-top:10px}
 #f-limpiar{grid-column:1/-1;justify-self:start;background:none;border:0;padding:6px 0;font:600 13px var(--texto);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (min-width:1024px){.filtros-fila{grid-template-columns:repeat(3,240px) auto 1fr}#f-limpiar{grid-column:auto;align-self:center}.filtros .leyenda{grid-column:-2;justify-self:end;align-self:center;padding:0}}
+@media (min-width:1024px){.filtros-fila{grid-template-columns:repeat(3,240px) auto 1fr}#f-limpiar{grid-column:auto;align-self:center}.filtros .leyenda{grid-column:auto;justify-self:start;align-self:end;padding:0 0 14px 8px}}
 /* Marcas como índice de texto: las fotos ya están en el catálogo, acá sólo se filtra. */
 .marcas .fila{gap:0 2px;margin-bottom:6px}
 .marca{flex:0 0 auto;flex-direction:row;align-items:baseline;gap:5px;padding:9px 12px;border:1px solid transparent}
@@ -213,6 +213,57 @@ body.carro-abierto{overflow:hidden}
 .carro-cuenta .ahorro{color:#2d6a3e;font-weight:700}
 .carro-nota{font-size:12px;color:var(--tenue);margin:8px 0 12px}
 .carro .pedir{margin-top:0}
+
+/* Promo 2 por $ 60.000: carrusel de Thiago sobre negro. Se arrastra con el dedo, encaja foto por foto
+   y avanza solo hasta que alguien lo toca. Cada foto trae su combo y «Pedir combo» por WhatsApp. */
+/* Combos (11/12, Juan eligió la «fila chica con el título al costado»): título, promo y precios
+   a la izquierda; a la derecha, los combos de la foto con su precio y «Pedir combo». */
+.combos-y .wrap{display:grid;gap:18px}
+.cy-cab{border-top:1px solid var(--tinta);padding-top:12px}
+.cy-cab .eti{color:var(--tenue)}
+.cy-cab h2{font-size:42px;margin-top:4px}
+.cy-promo small{font-size:13px;font-weight:600;color:var(--tenue)}
+.cy-promo{font-size:22px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.cy-lista{list-style:none;padding:0;margin:12px 0 0;font-size:14px}
+.cy-lista li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--linea)}
+.cy-lista b{font-variant-numeric:tabular-nums}
+.cy-armar{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta);text-underline-offset:4px}
+.cy-nota{font-size:12px;color:var(--tenue);margin-top:10px}
+.look-pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:0 14px;scroll-padding:0 14px;overscroll-behavior-x:contain}
+.look-pista::-webkit-scrollbar{display:none}
+.look{flex:0 0 46%;scroll-snap-align:start;margin:0;display:flex;flex-direction:column}
+.look-foto{aspect-ratio:4/5;overflow:hidden;background:var(--gris)}
+.look-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.look:hover .look-foto img{transform:scale(1.03)}
+.look figcaption{padding-top:8px;display:flex;flex-direction:column;flex:1}
+.look-nom{font-size:12px;font-weight:700;line-height:1.3}
+.look-precio{margin:4px 0 9px;font-variant-numeric:tabular-nums}
+.look-precio b{font-size:14px;font-weight:800}
+.look-precio s{color:var(--tenue);font-size:12px;margin-left:5px}
+.look-pedir{margin-top:auto;display:block;text-align:center;text-decoration:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:10px 4px;border:1px solid var(--tinta);color:var(--tinta)}
+.look-pedir:hover{background:var(--tinta);color:var(--papel)}
+.look-barra{height:2px;background:var(--linea);margin-top:14px}
+.look-barra i{display:block;height:100%;width:0;background:var(--tinta);transition:width .3s}
+@media (min-width:700px){.look{flex-basis:30%}}
+@media (min-width:1024px){.combos-y .wrap{grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}.look{flex-basis:calc((100% - 30px)/4)}.look-pista{margin:0;padding:0;scroll-padding:0}.look-barra{display:none}}
+
+/* Destacado con las prendas: en compu, en el espacio negro; en celular, una fila abajo. */
+.dest-prendas{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 12px 14px}
+.dest-prendas figure{margin:0}
+.dest-prendas img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--gris);display:block}
+.dest-prendas figcaption{font-size:11px;margin-top:6px;color:#c9c8c4;line-height:1.3}
+.dest-prendas b{display:block;color:var(--papel);white-space:nowrap}
+
+/* Filtros: un botón en la barra abre el panel (11/12, Juan: «está raro ahí»). */
+.barra nav .filtrar{background:none;border:0;padding:0;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.barra nav .filtrar[aria-expanded=true]{text-decoration-thickness:2px}
+.panel-filtros{position:fixed;left:0;right:0;top:56px;z-index:6;background:var(--papel);border-bottom:1px solid var(--tinta);padding:16px 0 18px;max-height:calc(100vh - 56px);overflow:auto}
+.panel-filtros[hidden]{display:none}
+.panel-filtros .pedir{margin-top:14px;max-width:320px}
+.catalogo-estado .estado{padding-top:18px}
+@media (min-width:1024px){.panel-filtros{top:64px}}
+.prod.resalta{animation:resalta 1.6s ease-out}
+@keyframes resalta{0%,40%{outline:3px solid var(--tinta);outline-offset:6px}100%{outline:3px solid transparent;outline-offset:6px}}
 
 /* Cinta de marcas: franja negra de lado a lado entre el catálogo y combos. Loop horizontal lento,
    sólo con transform: el contenido va dos veces y la pista se corre la mitad de su ancho. */
@@ -351,6 +402,40 @@ footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
   .aparece{opacity:1;transform:none;transition:none}
   .foto.doble .atras,.feria-mapa iframe{transition:none}
 }
+/* Destacado con prendas en compu: va al final para ganarle a las reglas de arriba. */
+@media (min-width:1024px){.destacado{grid-template-columns:400px 360px minmax(0,1fr)}.destacado-foto{height:500px}.destacado-texto{padding:34px}.destacado .gotica{font-size:76px}
+  .dest-prendas{grid-column:auto;gap:12px;align-items:center;padding:34px 34px 34px 0}.dest-prendas figcaption{font-size:13px;margin-top:8px}}
+.barra nav a,.barra nav button{white-space:nowrap}
+@media (min-width:1024px) and (max-width:1199px){.barra nav{gap:12px;font-size:11px;letter-spacing:.06em}}
+/* 11/12 (Juan): arriba nada filtra; todo lleva a pedirlo por WhatsApp. */
+.dest-wa{margin-top:10px;align-self:flex-start;background:var(--papel);color:var(--tinta);text-decoration:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:12px 16px}
+.dest-wa:hover{background:#fff}
+.dest-prendas a{color:inherit;text-decoration:none;display:block}
+.dest-prendas .dest-pedir{display:block;margin-top:8px;text-align:center;border:1px solid #8f8e89;color:var(--papel);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:8px 4px}
+.dest-prendas a:hover .dest-pedir{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+/* Panel de filtros con botones en vez de listas (11/12, Juan: «se entiende poco»). Los select quedan
+   ocultos y siguen siendo la fuente del filtro; cada botón les cambia el valor. */
+.panel-filtros .filtros-fila{display:block}
+.panel-filtros label{display:block;margin-top:14px}
+.panel-filtros label select{display:none}
+.pf-cab{display:flex;justify-content:space-between;align-items:center}
+.pf-cab p{font-family:var(--gotica);font-weight:700;font-size:30px;line-height:1}
+.pf-cerrar{background:none;border:0;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:600 13px var(--texto);border:1px solid var(--tinta);background:transparent;color:var(--tinta);padding:9px 12px;cursor:pointer;border-radius:0}
+.chip[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.chip:disabled{opacity:.35;cursor:default}
+.pf-pie{display:flex;align-items:center;gap:16px;margin-top:18px}
+.pf-pie .pedir{margin:0;max-width:none;padding:13px 22px}
+#f-limpiar{background:none;border:0;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pf-leyenda{font-size:12px;color:var(--tenue);padding-top:16px}
+.barra .logo{flex-shrink:0}
+@media (max-width:1023px){.barra nav{gap:10px}}
+@media (max-width:420px){.barra nav{letter-spacing:.04em}}
+@media (max-width:400px){.barra .logo img{height:31px}.barra nav{gap:9px;font-size:11.5px}}
+@media (max-width:340px){.barra nav{gap:7px;font-size:10.5px;letter-spacing:.02em}}
+.barra nav .cuenta{display:inline-block;min-width:1.5em;padding:0 .3em;margin-left:.15em;border-radius:1em;background:var(--tinta);color:var(--papel);font-size:.85em;line-height:1.5em;text-align:center;letter-spacing:0;text-decoration:none;vertical-align:.05em}
+.pf-pie{position:sticky;bottom:0;background:var(--papel);padding:12px 0 4px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -358,27 +443,34 @@ footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
 <header class="barra"><div class="wrap">
 <!-- Logo original de la cuenta, en vector y tal cual (versión negra sobre fondo claro). -->
 <a class="logo" href="#" aria-label="Jiyuu, inicio"><img src="img/jiyuu_logo.svg" alt="Jiyuu" width="1518" height="717"></a>
-<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#verano">Verano</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a class="solo-ancho" href="#bermudas">Bermudas</a><a class="solo-ancho" href="#mixed-emotion">Mixed Emotion</a><a href="#feria">Feria</a><a href="#combos">Combos</a><a href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
+<nav aria-label="Secciones"><a class="solo-ancho" href="#remeras">Remeras</a><a class="solo-ancho" href="#shorts">Shorts</a><a class="solo-ancho" href="#verano">Verano</a><a class="solo-ancho" href="#conjuntos">Conjuntos</a><a class="solo-ancho" href="#bermudas">Bermudas</a><a class="solo-ancho" href="#mixed-emotion">Mixed Emotion</a><button type="button" class="filtrar" id="abrir-filtros" aria-expanded="false" aria-controls="panel-filtros">Filtrar</button><a href="#feria">Feria</a><a href="#combos">Combos</a><a class="solo-ancho" href="#talles">Talles</a><a href="https://wa.me/5491137558056" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div></header>
 
 
 <main>
 <h1 class="oculto">Jiyuu, ropa urbana de marca en Villa Adelina</h1>
 <section class="entrada"><div class="wrap">
-<a class="destacado" href="#catalogo" data-filtro="adidas-neon">
-<div class="destacado-foto"><img src="img/portada.jpg" alt="Remera Adidas Neón huevo y violeta, de frente y de espalda" width="928" height="1152" fetchpriority="high"></div>
+<div class="destacado">
+<div class="destacado-foto"><img src="img/portada.jpg" alt="Thiago con la remera Essentials blanca, contra una pared de ladrillo de noche" width="880" height="1100" fetchpriority="high"></div>
 <div class="destacado-texto">
-<p class="eti">Remera oversize</p>
-<p class="gotica">Adidas Neón</p>
-<p class="dato">7 colores · <b>$ 30.000</b></p>
-<span class="ver">Ver los colores</span>
+<p class="eti">Remeras y shorts</p>
+<p class="gotica">Essentials</p>
+<p class="dato">Blanca y negra · <b>$ 30.000</b></p>
+<a class="dest-wa" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20Essentials%20%28remera%20o%20short%29.%0Ahttps%3A//juanlanglois.github.io/jiyuu/%23remeras%0AMi%20talle%20es%3A%20" target="_blank" rel="noopener">Pedir por WhatsApp</a>
 </div>
-</a>
+<div class="dest-prendas"><a href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Essentials%20%28Blanca%2C%20logo%20negro%20chico%20adelante%20y%20grande%20atr%C3%A1s%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_remera_blanca.html%0AMi%20talle%20es%3A%20" target="_blank" rel="noopener"><figure><img src="img/essentials_remera_blanca.jpg" alt="Remera blanca Essentials" loading="lazy"><figcaption>Remera blanca <b>$ 30.000</b><span class="dest-pedir">Pedir</span></figcaption></figure></a><a href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20la%20remera%20Essentials%20%28Negra%2C%20logo%20gris%20chico%20adelante%20y%20grande%20atr%C3%A1s%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_remera_negra.html%0AMi%20talle%20es%3A%20" target="_blank" rel="noopener"><figure><img src="img/essentials_remera_negra.jpg" alt="Remera negra Essentials" loading="lazy"><figcaption>Remera negra <b>$ 30.000</b><span class="dest-pedir">Pedir</span></figcaption></figure></a><a href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20negra%2C%20logo%20negro%29%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_negro_tira_negra.html%0AMi%20talle%20es%3A%20" target="_blank" rel="noopener"><figure><img src="img/essentials_short_negro_tira_negra.jpg" alt="Short negro Essentials" loading="lazy"><figcaption>Short negro <b>$ 30.000</b><span class="dest-pedir">Pedir</span></figcaption></figure></a></div>
+</div>
 </div></section>
 
-<section class="filtros" id="catalogo" aria-label="Filtrar el catálogo"><div class="wrap">
-<div class="filtros-fila"><label><span>Prenda</span><select id="f-prenda"><option value="">Todas</option><option value="remeras">Remeras</option><option value="shorts">Shorts</option><option value="verano">Verano</option><option value="conjuntos">Conjuntos</option><option value="bermudas">Bermudas</option><option value="mixed-emotion">Mixed Emotion</option></select></label><label><span>Marca</span><select id="f-marca"><option value="">Todas</option><option value="corteiz">Corteiz (2)</option><option value="hellstar">Hellstar (3)</option><option value="chrome-hearts">Chrome Hearts (1)</option><option value="emotions-never-die">Emotions Never Die (4)</option><option value="sp5der">Sp5der (1)</option><option value="essentials">Essentials (7)</option><option value="jordan">Jordan (6)</option><option value="calvin-klein">Calvin Klein (2)</option><option value="amiri">Amiri (4)</option><option value="syna-world">Syna World (1)</option><option value="valley-dreams">Valley Dreams (2)</option><option value="valley">Valley (1)</option><option value="dsquared2">Dsquared2 (1)</option><option value="purple-brand">Purple Brand (1)</option><option value="adidas-03">Adidas 03 (2)</option><option value="adidas-neon">Adidas Neón (7)</option></select></label><label><span>Talle</span><select id="f-talle"><option value="">Todos</option><optgroup label="Talle común"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></optgroup><optgroup label="Talle especial"><option value="6">6</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></optgroup></select></label><button type="button" id="f-limpiar" hidden>Limpiar</button>
-<p class="leyenda"><span><i class="ok"></i>En stock</span><span><i class="ped"></i>A pedido</span></p></div>
+
+
+<div class="filtros panel-filtros" id="panel-filtros" hidden role="dialog" aria-labelledby="pf-tit"><div class="wrap">
+<div class="pf-cab"><p id="pf-tit">¿Qué buscás?</p><button type="button" class="pf-cerrar" id="pf-cerrar">Cerrar</button></div>
+<div class="filtros-fila"><label><span>Prenda</span><select id="f-prenda"><option value="">Todas</option><option value="remeras">Remeras</option><option value="shorts">Shorts</option><option value="verano">Verano</option><option value="conjuntos">Conjuntos</option><option value="bermudas">Bermudas</option><option value="mixed-emotion">Mixed Emotion</option></select></label><label><span>Marca</span><select id="f-marca"><option value="">Todas</option><option value="corteiz">Corteiz (2)</option><option value="hellstar">Hellstar (3)</option><option value="chrome-hearts">Chrome Hearts (1)</option><option value="emotions-never-die">Emotions Never Die (4)</option><option value="sp5der">Sp5der (1)</option><option value="essentials">Essentials (7)</option><option value="jordan">Jordan (6)</option><option value="calvin-klein">Calvin Klein (2)</option><option value="amiri">Amiri (4)</option><option value="syna-world">Syna World (1)</option><option value="valley-dreams">Valley Dreams (2)</option><option value="valley">Valley (1)</option><option value="dsquared2">Dsquared2 (1)</option><option value="purple-brand">Purple Brand (1)</option><option value="adidas-03">Adidas 03 (2)</option><option value="adidas-neon">Adidas Neón (7)</option></select></label><label><span>Talle</span><select id="f-talle"><option value="">Todos</option><optgroup label="Talle común"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></optgroup><optgroup label="Talle especial"><option value="6">6</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></optgroup></select></label></div>
+<div class="pf-pie"><button type="button" class="pedir" id="f-listo">Ver la ropa</button><button type="button" id="f-limpiar" hidden>Borrar filtros</button></div>
+</div></div>
+<section class="catalogo-estado" id="catalogo" aria-label="Catálogo"><div class="wrap">
+<p class="pf-leyenda">Talle con borde punteado: no hay ahora, lo traemos a pedido.</p>
 <p class="estado" id="estado" hidden>Mostrando: <b></b> · <button type="button">Ver todo</button></p>
 </div></section>
 
@@ -764,23 +856,17 @@ footer small{display:block;margin-top:55px;color:#7d7c78;font-size:11px}
 
 <section class="cinta" aria-label="Marcas que trabajamos"><div class="cinta-pista"><p class="cinta-tira"><span>Corteiz</span><i aria-hidden="true">·</i><span>Hellstar</span><i aria-hidden="true">·</i><span>Chrome Hearts</span><i aria-hidden="true">·</i><span>Emotions Never Die</span><i aria-hidden="true">·</i><span>Sp5der</span><i aria-hidden="true">·</i><span>Essentials</span><i aria-hidden="true">·</i><span>Jordan</span><i aria-hidden="true">·</i><span>Calvin Klein</span><i aria-hidden="true">·</i><span>Amiri</span><i aria-hidden="true">·</i><span>Syna World</span><i aria-hidden="true">·</i><span>Valley Dreams</span><i aria-hidden="true">·</i><span>Valley</span><i aria-hidden="true">·</i><span>Dsquared2</span><i aria-hidden="true">·</i><span>Purple Brand</span><i aria-hidden="true">·</i><span>Adidas 03</span><i aria-hidden="true">·</i></p><p class="cinta-tira" aria-hidden="true"><span>Corteiz</span><i aria-hidden="true">·</i><span>Hellstar</span><i aria-hidden="true">·</i><span>Chrome Hearts</span><i aria-hidden="true">·</i><span>Emotions Never Die</span><i aria-hidden="true">·</i><span>Sp5der</span><i aria-hidden="true">·</i><span>Essentials</span><i aria-hidden="true">·</i><span>Jordan</span><i aria-hidden="true">·</i><span>Calvin Klein</span><i aria-hidden="true">·</i><span>Amiri</span><i aria-hidden="true">·</i><span>Syna World</span><i aria-hidden="true">·</i><span>Valley Dreams</span><i aria-hidden="true">·</i><span>Valley</span><i aria-hidden="true">·</i><span>Dsquared2</span><i aria-hidden="true">·</i><span>Purple Brand</span><i aria-hidden="true">·</i><span>Adidas 03</span><i aria-hidden="true">·</i></p></div></section>
 
-<section class="final combos" id="combos"><div class="wrap">
-<div class="final-cab"><div><p class="eti">Llevá más</p><h2>Combos</h2></div><span>2 por $ 60.000 como máximo</span></div>
-<div class="combos-caja">
-<div class="combos-foto"><img src="img/callejon.jpg" alt="Remera Emotions Never Die negra puesta, en un callejón" width="633" height="843" loading="lazy"></div>
-<div class="combos-texto">
-<ul>
-<li><span>2 remeras o shorts</span><b>hasta $ 60.000</b></li>
-<li><span>Básicas</span><b>$ 25.000</b></li>
-<li><span>De marca</span><b>$ 30.000</b></li>
-<li><span>Con brillo</span><b>$ 40.000</b></li>
-<li><span>Conjunto Sp5der</span><b>$ 60.000</b></li>
-</ul>
-<a class="pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20armar%20un%20combo" target="_blank" rel="noopener">Armar un combo por WhatsApp</a>
-<p class="cambio">No incluye conjuntos, bermudas ni Mixed Emotion.</p>
-<p class="cambio">Cambio de talle dentro de los 7 días, con la prenda sin uso: sin lavar, sin manchas ni olor.</p>
-</div>
-</div>
+<section class="final combos-y" id="combos"><div class="wrap">
+<div class="cy-cab"><p class="eti">Llevá 2</p><h2>Combos</h2><p class="cy-promo">2 por $ 60.000 <small>como máximo</small></p>
+<ul class="cy-lista"><li><span>Básicas</span><b>$ 25.000</b></li><li><span>De marca</span><b>$ 30.000</b></li><li><span>Con brillo</span><b>$ 40.000</b></li><li><span>Conjunto Sp5der</span><b>$ 60.000</b></li></ul>
+<a class="cy-armar" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20armar%20un%20combo" target="_blank" rel="noopener">Armar otro combo por WhatsApp</a>
+<p class="cy-nota">Remeras y shorts. No incluye conjuntos, bermudas ni Mixed Emotion.</p></div>
+<div class="cy-fotos"><div class="look-pista" tabindex="0">
+<figure class="look"><div class="look-foto"><img src="img/look_1.jpg" alt="Thiago con essentials negra + short essentials" width="760" height="953" loading="lazy"></div><figcaption><span class="look-nom">Essentials negra + short Essentials</span><span class="look-precio"><b>$ 60.000</b></span><a class="look-pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20combo%20de%20la%20foto%3A%20remera%20Essentials%20%28Negra%2C%20logo%20gris%20chico%20adelante%20y%20grande%20atr%C3%A1s%29%20%2B%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20negra%2C%20logo%20negro%29%2C%20%24%2060.000.%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_remera_negra.html%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_negro_tira_negra.html%0AMi%20talle%20es%3A%20" target="_blank" rel="noopener">Pedir combo</a></figcaption></figure>
+<figure class="look"><div class="look-foto"><img src="img/look_2.jpg" alt="Thiago con chrome hearts negra + short valley" width="760" height="950" loading="lazy"></div><figcaption><span class="look-nom">Chrome Hearts negra + short Valley</span><span class="look-precio"><b>$ 60.000</b> <s>$ 80.000</s></span><a class="look-pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20combo%20de%20la%20foto%3A%20remera%20Chrome%20Hearts%20%28Negra%2C%20cruces%20rosas%29%20%2B%20short%20de%20algod%C3%B3n%20Valley%20%28Negro%2C%20logo%20blanco%20con%20strass%29%2C%20%24%2060.000.%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/chrome_hearts_negra.html%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/valley_short_negro_strass.html%0AMi%20talle%20es%3A%20" target="_blank" rel="noopener">Pedir combo</a></figcaption></figure>
+<figure class="look"><div class="look-foto"><img src="img/look_3.jpg" alt="Thiago con hellstar blanca + short essentials" width="760" height="950" loading="lazy"></div><figcaption><span class="look-nom">Hellstar blanca + short Essentials</span><span class="look-precio"><b>$ 60.000</b></span><a class="look-pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20combo%20de%20la%20foto%3A%20remera%20Hellstar%20%28Blanca%29%20%2B%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20negra%2C%20logo%20negro%29%2C%20%24%2060.000.%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/hellstar_blanca.html%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_negro_tira_negra.html%0AMi%20talle%20es%3A%20" target="_blank" rel="noopener">Pedir combo</a></figcaption></figure>
+<figure class="look"><div class="look-foto"><img src="img/look_4.jpg" alt="Thiago con chrome hearts negra + short essentials" width="760" height="950" loading="lazy"></div><figcaption><span class="look-nom">Chrome Hearts negra + short Essentials</span><span class="look-precio"><b>$ 60.000</b> <s>$ 70.000</s></span><a class="look-pedir" href="https://wa.me/5491137558056?text=Hola%2C%20quiero%20el%20combo%20de%20la%20foto%3A%20remera%20Chrome%20Hearts%20%28Negra%2C%20cruces%20rosas%29%20%2B%20short%20de%20algod%C3%B3n%20Essentials%20%28Negro%2C%20tira%20negra%2C%20logo%20negro%29%2C%20%24%2060.000.%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/chrome_hearts_negra.html%0Ahttps%3A//juanlanglois.github.io/jiyuu/p/essentials_short_negro_tira_negra.html%0AMi%20talle%20es%3A%20" target="_blank" rel="noopener">Pedir combo</a></figcaption></figure>
+</div><div class="look-barra" aria-hidden="true"><i></i></div></div>
 </div></section>
 
 <section class="final guia" id="talles"><div class="wrap">
@@ -897,7 +983,7 @@ var CARRO=(function(){try{return JSON.parse(localStorage.getItem("jiyuu_carrito"
 var TOPE=60000;
 function plata(n){return "$\u00a0"+n.toLocaleString("es-AR")}
 // Al abrir la página, el precio sale de la tarjeta de hoy: si cambió, se actualiza; si ya no está, se saca.
-CARRO=CARRO.filter(function(x){var c=document.getElementById(x.id);if(!c||!+c.dataset.precio)return false;x.precio=+c.dataset.precio;x.combo=c.dataset.combo==="1";return true});
+CARRO=CARRO.filter(function(x){var c=document.getElementById(x.id);if(!c||!+c.dataset.precio)return false;x.precio=+c.dataset.precio;x.combo=c.dataset.combo==="1";x.suf=c.dataset.suf;return true});
 function guardar(){try{localStorage.setItem("jiyuu_carrito",JSON.stringify(CARRO))}catch(e){}}
 function cuenta(){
   // Remeras y shorts de a dos, de las más caras a las más baratas: cada par paga como máximo $ 60.000.
@@ -924,7 +1010,7 @@ function pintar(){
   });
   var cu=document.getElementById("carro-cuenta");
   cu.innerHTML=(c.ahorro?'<p><span>Suelto</span><span>'+plata(c.bruto)+'</span></p><p class="ahorro"><span>2 por $\u00a060.000</span><span>\u2212 '+plata(c.ahorro)+'</span></p>':'')+'<p class="total"><span>Total</span><span>'+plata(c.total)+'</span></p>';
-  var txt=["Hola, quiero hacer este pedido:"].concat(CARRO.map(function(x){return "- "+((x.cant||1)>1?x.cant+" × ":"")+x.nom+" · talle "+x.t+(x.ped?" (¿lo pueden traer?)":"")+" · "+plata(x.precio*(x.cant||1))}));
+  var txt=["Hola, quiero hacer este pedido:"].concat(CARRO.map(function(x){return "- "+((x.cant||1)>1?x.cant+" × ":"")+x.nom+" · talle "+x.t+(x.ped?" (¿lo pueden traer?)":"")+" · "+plata(x.precio*(x.cant||1))+(x.suf?"\n  "+x.suf:"")}));
   txt.push("Total: "+plata(c.total)+(c.ahorro?" (con el 2 por $ 60.000)":""));
   document.getElementById("carro-mandar").href="https://wa.me/5491137558056?text="+encodeURIComponent(txt.join("\n"));
 }
@@ -948,7 +1034,7 @@ document.querySelectorAll(".prod").forEach(function(p){
   if(precio)a.addEventListener("click",function(e){
     if(!elegido)return;e.preventDefault();
     var ya=CARRO.filter(function(x){return x.id===p.id&&x.t===elegido.t})[0];
-    if(ya)ya.cant=(ya.cant||1)+1;else CARRO.push({id:p.id,nom:p.dataset.nom,t:elegido.t,ped:elegido.ped,precio:precio,combo:p.dataset.combo==="1",cant:1});
+    if(ya)ya.cant=(ya.cant||1)+1;else CARRO.push({id:p.id,suf:p.dataset.suf,nom:p.dataset.nom,t:elegido.t,ped:elegido.ped,precio:precio,combo:p.dataset.combo==="1",cant:1});
     guardar();pintar();
     var bar=document.getElementById("carro-barra");bar.classList.remove("latido");void bar.offsetWidth;bar.classList.add("latido");
     chips.forEach(function(x){x.setAttribute("aria-pressed","false")});elegido=null;
@@ -979,12 +1065,41 @@ if(location.hash==="#pedido"&&CARRO.length)mostrar(true);
   tabs.forEach(function(t){t.addEventListener("click",function(){elegir(t)})});
   caja.classList.add("con-pestanas");elegir(tabs[0]);
 })();
+// Filtros en panel: el botón «Filtrar» de la barra lo abre; «Ver la ropa», Escape o tocar afuera lo cierran.
+(function(){
+  var b=document.getElementById("abrir-filtros"),pn=document.getElementById("panel-filtros");
+  function abrirF(si){pn.style.top=Math.max(0,document.querySelector(".barra").getBoundingClientRect().bottom)+"px";pn.hidden=!si;b.setAttribute("aria-expanded",si);if(si)pn.querySelector("select").focus()}
+  b.addEventListener("click",function(){abrirF(pn.hidden)});
+  document.getElementById("pf-cerrar").addEventListener("click",function(){abrirF(false)});
+  var listo=document.getElementById("f-listo");
+  pn.querySelectorAll("select").forEach(function(sel){
+    var caja=document.createElement("div");caja.className="chips";
+    Array.prototype.forEach.call(sel.options,function(o){
+      if(!o.value)return;
+      var c=document.createElement("button");c.type="button";c.className="chip";c.dataset.v=o.value;
+      c.textContent=o.text.replace(/ \((\d+)\)$/," · $1");c.setAttribute("aria-pressed","false");
+      c.addEventListener("click",function(){sel.value=sel.value===o.value?"":o.value;filtrar(false);marcar()});
+      caja.appendChild(c);
+    });
+    sel.after(caja);
+  });
+  function marcar(){
+    pn.querySelectorAll("select").forEach(function(sel){sel.nextElementSibling.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.v===sel.value)})});
+    var n=document.querySelectorAll(".prod:not([hidden])").length;
+    listo.textContent=n?"Ver "+n+(n===1?" prenda":" prendas"):"No hay, probá otra cosa";listo.disabled=!n;
+  }
+  window.marcarFiltros=marcar;marcar();
+  document.getElementById("f-listo").addEventListener("click",function(){abrirF(false);document.getElementById("catalogo").scrollIntoView({behavior:"smooth"})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pn.hidden)abrirF(false)});
+  document.addEventListener("click",function(e){if(!pn.hidden&&!pn.contains(e.target)&&e.target!==b)abrirF(false)});
+})();
 // Marcas: filtran la grilla sin recargar, bajan a ella y dicen qué se está viendo.
 var fP=document.getElementById("f-prenda"),fM=document.getElementById("f-marca"),fT=document.getElementById("f-talle"),fL=document.getElementById("f-limpiar");
 function filtrar(bajar){
   var pr=fP.value,m=fM.value,ta=fT.value,partes=[];
   [fP,fM,fT].forEach(function(s){s.classList.toggle("activo",!!s.value);if(s.value)partes.push(s.options[s.selectedIndex].text.replace(/ \(\d+\)$/,""))});
   if(ta)partes[partes.length-1]="talle "+ta+" en stock";
+  document.getElementById("abrir-filtros").innerHTML=partes.length?'Filtrar <span class="cuenta" aria-label="'+partes.length+' filtros puestos">'+partes.length+"</span>":"Filtrar";
   document.querySelectorAll(".seccion").forEach(function(s){
     var n=0,deLaPrenda=!pr||s.id===pr;
     s.querySelectorAll(".prod").forEach(function(p){
@@ -1000,12 +1115,24 @@ function filtrar(bajar){
   if(hay&&bajar)e.scrollIntoView({behavior:"smooth",block:"start"});
 }
 [fP,fM,fT].forEach(function(s){s.addEventListener("change",function(){filtrar(true)})});
-function limpiar(){fP.value=fM.value=fT.value="";filtrar(false)}
+function limpiar(){fP.value=fM.value=fT.value="";filtrar(false);if(window.marcarFiltros)marcarFiltros()}
 fL.addEventListener("click",limpiar);
 document.querySelector("#estado button").addEventListener("click",function(){limpiar();document.getElementById("catalogo").scrollIntoView({behavior:"smooth"})});
 document.querySelectorAll("[data-filtro]").forEach(function(a){a.addEventListener("click",function(ev){
   if(a.dataset.filtro){ev.preventDefault();limpiar();fM.value=a.dataset.filtro;filtrar(true)}else limpiar()
 })});
+// Combos: barra de avance (celular), barra de avance, avance solo cada 4 s mientras se ve y nadie lo tocó.
+(function(){
+  var pista=document.querySelector(".look-pista");if(!pista)return;
+  var barra=document.querySelector(".look-barra i"),quieto=matchMedia("(prefers-reduced-motion: reduce)").matches,tocado=false,visible=false;
+  function paso(){var a=pista.querySelector(".look");return a?a.getBoundingClientRect().width+10:300}
+  function mover(d){var fin=pista.scrollWidth-pista.clientWidth;var x=pista.scrollLeft+d*paso();if(x>fin+5)x=0;if(x<-5)x=fin;pista.scrollTo({left:x,behavior:quieto?"auto":"smooth"})}
+  function avance(){var fin=pista.scrollWidth-pista.clientWidth;barra.style.width=(fin>0?(pista.clientWidth+pista.scrollLeft)/pista.scrollWidth*100:100)+"%"}
+  ["pointerdown","wheel","touchstart","keydown"].forEach(function(ev){pista.addEventListener(ev,function(){tocado=true},{passive:true})});
+  pista.addEventListener("scroll",avance,{passive:true});avance();
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(pista);
+  if(!quieto)setInterval(function(){if(visible&&!tocado&&!document.hidden)mover(1)},4000);
+})();
 // Aparición al scrollear: fade y 12 px hacia arriba, escalonado entre las tarjetas de una misma fila.
 (function(){
   if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
